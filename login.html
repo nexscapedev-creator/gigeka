@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in or join – GigEka</title>
+<meta name="description" content="Log in to GigEka or create a free organizer, artist or venue account.">
+<link rel="canonical" href="https://gigeka-lk.vercel.app/login.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
+<meta property="og:title" content="Log in or join – GigEka"><meta property="og:description" content="Log in to GigEka or create a free organizer, artist or venue account.">
+<meta property="og:url" content="https://gigeka-lk.vercel.app/login.html"><meta property="og:image" content="https://gigeka-lk.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FECD04">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 70px)}
+.auth-art{background:var(--ink);position:relative;overflow:hidden;display:grid;place-items:center;border-right:3px solid var(--line)}
+.auth-art .rec{width:min(36vw,480px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#000 0 2.5%, var(--gig) 2.7% 22%, #111 22.4% 23.5%, transparent 23.7%),repeating-radial-gradient(circle,#141414 0 2px,#222 2px 3px,#0a0a0a 3px 5px);box-shadow:0 0 0 3px var(--gig)}
+.auth-art .rec::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg, transparent 0 12%, rgba(255,255,255,.14) 15%, transparent 19% 62%, rgba(255,255,255,.1) 66%, transparent 70%)}
+.auth-art .rec{position:relative}
+.auth-art img{position:absolute;top:50%;left:50%;width:24%;translate:-50% -50%}
+.auth-art .quote{position:absolute;left:8%;right:8%;bottom:7%;color:var(--paper);font:400 clamp(1.4rem,2.4vw,2.2rem)/1.05 var(--display)}
+.auth-art .quote span{color:var(--gig)}
+.auth-form{display:grid;place-items:center;padding:50px 5vw}
+.auth-box{width:min(480px,100%)}
+.tabs{display:flex;border:3px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:30px;background:var(--paper)}
+.tabs button{flex:1;font:400 1.05rem var(--display);padding:.6em;border-radius:999px;border:0;background:transparent;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--gig)}
+.auth-box form{display:grid;gap:16px}
+.auth-box h1{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:6px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.role{border:3px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--card);display:grid;gap:4px;text-align:left}
+.role:has(input:checked){background:var(--gig);box-shadow:4px 4px 0 var(--shade)}
+.role input{position:absolute;opacity:0}
+.role b{font:400 1.05rem var(--display)}
+.role small{font-size:.8rem;color:var(--sub)}
+.strength{display:flex;gap:4px;height:8px}
+.strength i{flex:1;border-radius:4px;background:var(--paper-2);border:1px solid var(--line)}
+.strength i.on{background:var(--gig)}
+.strength i.on.good{background:var(--ok)}
+.linkbtn{background:none;border:0;text-decoration:underline;cursor:pointer;font-weight:600;justify-self:start}
+.out{font-weight:600;min-height:1.5em}
+@media (max-width:860px){.auth{grid-template-columns:1fr}.auth-art{min-height:300px;border-right:0;border-bottom:3px solid var(--line)}.auth-art .rec{width:56vw}.roles{grid-template-columns:1fr}}
+</style>
+<script>try{var t=localStorage.getItem("ge-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("ge-loaded"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" role="status" aria-label="Loading GigEka">
+  <div class="vx-bg" id="vxBg">
+    <div class="vx-band b1" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+    <div class="vx-band b2" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+  </div>
+  <div class="vx-stage" id="vxStage">
+    <div class="vx-eq" id="vxEq" aria-hidden="true"></div>
+    <svg class="vx-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="vx-ring-track" cx="50" cy="50" r="48" pathLength="100"/>
+      <circle class="vx-ring-prog" id="vxRing" cx="50" cy="50" r="48" pathLength="100"/>
+    </svg>
+    <div class="vx-record gk-disc" id="vxRecord" aria-hidden="true"><div class="gk-spin"><div class="gk-label"><svg class="gk-rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gkArcS" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text textLength="252" lengthAdjust="spacing"><textPath href="#gkArcS">GIGEKA ✦ DROP THE NEEDLE ✦ SIDE A ✦ 33⅓ RPM ✦</textPath></text></svg><img src="logo.webp" alt=""><i class="gk-hole"></i></div></div></div>
+    <div class="vx-arm" id="vxArm" aria-hidden="true"><i class="vx-pivot"></i><i class="vx-rod"></i><i class="vx-head"></i></div>
+  </div>
+  <div class="vx-status" aria-live="polite"><span class="vx-pct" id="vxPct">0%</span><span class="vx-msg dots" id="vxMsg">Getting the music ready</span></div>
+  <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
+</div><header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
+  <ul id="navlinks"><li><a href="discover.html">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</header>
+<div id="main" tabindex="-1"></div><main class="page">
+  <div class="auth">
+    <div class="auth-art" aria-hidden="true">
+      <div class="rec" id="rec"><img src="logo.webp" alt=""></div>
+      <p class="quote">Every gig, <span>one place.</span></p>
+    </div>
+    <div class="auth-form">
+      <div class="auth-box">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" id="tLogin" aria-controls="vLogin">Log in</button>
+          <button role="tab" aria-selected="false" id="tReg" aria-controls="vReg">Join</button>
+        </div>
+
+        <section id="vLogin" role="tabpanel" aria-labelledby="tLogin">
+          <h1>Welcome back</h1>
+          <p class="muted" style="margin-bottom:22px">Log in to manage your bookings and events.</p>
+          <form id="fLogin" novalidate>
+            <label class="field">Email<input type="email" id="lEmail" autocomplete="email" required></label>
+            <label class="field">Password<input type="password" id="lPass" autocomplete="current-password" required></label>
+            <button type="button" class="linkbtn" id="toReset">Forgot your password?</button>
+            <button class="btn" type="submit">Log in</button>
+            <p class="out" id="oLogin" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="vReset" hidden>
+          <h1>Reset password</h1>
+          <p class="muted" style="margin-bottom:22px">Enter your email and we'll send a reset link.</p>
+          <form id="fReset" novalidate>
+            <label class="field">Email<input type="email" id="rEmail" autocomplete="email" required></label>
+            <button class="btn" type="submit">Send reset link</button>
+            <button type="button" class="linkbtn" id="backLogin">Back to log in</button>
+            <p class="out" id="oReset" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="vNew" hidden>
+          <h1>Choose a new password</h1>
+          <p class="muted" style="margin-bottom:22px">Pick a new password for your account.</p>
+          <form id="fNew" novalidate>
+            <label class="field">New password<input type="password" id="nPass" autocomplete="new-password" required></label>
+            <button class="btn" type="submit">Save password</button>
+            <p class="out" id="oNew" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="vReg" role="tabpanel" aria-labelledby="tReg" hidden>
+          <h1>Join GigEka</h1>
+          <p class="muted" style="margin-bottom:22px">Pick your role. You'll get a dashboard built for it.</p>
+          <p class="muted" id="demoNote" style="margin:-12px 0 20px;font-size:.88rem" hidden>Demo mode: accounts are saved in this browser only until GigEka's database is connected.</p>
+          <form id="fReg" novalidate>
+            <fieldset style="border:0"><legend class="sr">I am joining as</legend>
+              <div class="roles">
+                <label class="role"><input type="radio" name="role" value="organizer" checked><b>Organizer</b><small>I book artists for events</small></label>
+                <label class="role"><input type="radio" name="role" value="artist"><b>Artist</b><small>I perform at events</small></label>
+                <label class="role"><input type="radio" name="role" value="venue"><b>Venue owner</b><small>I host events</small></label>
+              </div>
+            </fieldset>
+            <label class="field">Full name or act name<input id="gName" required autocomplete="name"></label>
+            <label class="field">City<select id="gCity"><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Jaffna</option><option>Negombo</option><option>Kurunegala</option><option>Matara</option><option>Batticaloa</option><option>Anuradhapura</option><option>Other</option></select></label>
+            <label class="field">Email<input type="email" id="gEmail" required autocomplete="email"></label>
+            <label class="field">Password<input type="password" id="gPass" required autocomplete="new-password" aria-describedby="pwHint">
+              <div class="strength" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <small id="pwHint">At least 8 characters, with a number.</small></label>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:.95rem"><input type="checkbox" id="gTerms" style="width:20px;height:20px;accent-color:#000;margin-top:2px"> I agree to the <a href="terms.html" target="_blank">terms</a> and <a href="privacy.html" target="_blank">privacy policy</a>.</label>
+            <button class="btn" type="submit">Create account</button>
+            <p class="out" id="oReg" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><img src="logo.webp" alt="GigEka" width="102" height="70"><p style="margin-top:14px;max-width:18em">Bringing every gig together. Artist discovery and booking for Sri Lanka's live scene.</p></div>
+    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover artists</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
+    <div><h4>Perform</h4><ul><li><a href="for-artists.html">For artists</a></li><li><a href="login.html?role=artist#register">Create a profile</a></li><li><a href="dashboard-artist.html">Artist dashboard</a></li><li><a href="copyright.html">Copyright &amp; licensing</a></li></ul></div>
+    <div><h4>GigEka</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="dashboard-organizer.html">Organizer dashboard</a></li></ul></div>
+  </div>
+  <small>© <span data-year>2026</span> GigEka. Profiles marked "Sample" show how GigEka works and aren't real artists.</small>
+</div></footer>
+<div class="spinner" aria-hidden="true"></div><script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="config.js"></script>
+<script>if(window.GE_CONFIG&&GE_CONFIG.supabaseUrl&&GE_CONFIG.supabaseKey)document.write('<script src="assets/js/supabase.js"><\/script>')</script>
+<script src="samples.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const V = {login:$("vLogin"), reset:$("vReset"), reg:$("vReg"), "new":$("vNew")};
+const tL=$("tLogin"), tR=$("tReg");
+const next = (() => { const n = new URLSearchParams(location.search).get("next"); return n && /^[\w.-]+\.html(#[\w-]*)?$/.test(n) ? n : null; })();
+function show(v){
+  Object.entries(V).forEach(([k,el])=>el.hidden=k!==v);
+  tL.setAttribute("aria-selected", v!=="reg"); tR.setAttribute("aria-selected", v==="reg");
+  if(!GE.reduce) gsap.from(V[v].children,{y:20,autoAlpha:0,stagger:.06,duration:.4});
+}
+tL.onclick=()=>{show("login"); history.replaceState(null,"",location.search+"#login")};
+tR.onclick=()=>{show("reg"); history.replaceState(null,"",location.search+"#register")};
+$("toReset").onclick=()=>show("reset");
+$("backLogin").onclick=()=>show("login");
+const okEmail=v=>/^\S+@\S+\.\S+$/.test(v.trim());
+const say=(o,m,bad)=>{o.textContent=m;o.classList.toggle("err",!!bad)};
+const fail=(o,x)=>say(o, x.friendly?x.message:"Something went wrong. Check your connection and try again.", true);
+const busy=(f,on)=>{const b=f.querySelector("button[type=submit]");b.disabled=on;b.setAttribute("aria-busy",on)};
+$("fLogin").addEventListener("submit",async e=>{
+  e.preventDefault(); const o=$("oLogin"), f=e.target;
+  if(!okEmail(lEmail.value)){say(o,"Enter the email you signed up with.",1);lEmail.focus();return}
+  if(!lPass.value){say(o,"Enter your password.",1);lPass.focus();return}
+  busy(f,true); say(o,"Logging in…");
+  try{ const u=await GEDB.signIn({email:lEmail.value,password:lPass.value}); go(u,o,"Logged in"); }
+  catch(x){ fail(o,x); busy(f,false); }
+});
+$("fReset").addEventListener("submit",async e=>{
+  e.preventDefault(); const o=$("oReset");
+  if(!okEmail(rEmail.value)){say(o,"Enter the email you signed up with.",1);rEmail.focus();return}
+  busy(e.target,true);
+  try{ const sent=await GEDB.resetPassword(rEmail.value);
+    say(o, sent?"If that email has an account, a reset link is on its way. Check your inbox and spam folder.":"Password reset works once GigEka's database is connected. In demo mode, create a new account instead."); }
+  catch(x){ fail(o,x); }
+  busy(e.target,false);
+});
+$("fNew").addEventListener("submit",async e=>{
+  e.preventDefault(); const o=$("oNew");
+  if(nPass.value.length<8||!/\d/.test(nPass.value)){say(o,"Use at least 8 characters, including a number.",1);nPass.focus();return}
+  busy(e.target,true);
+  try{ await GEDB.updatePassword(nPass.value); const u=await GEDB.refreshMe(); go(u,o,"Password saved"); }
+  catch(x){ fail(o,x); busy(e.target,false); }
+});
+const bars=[...document.querySelectorAll(".strength i")];
+gPass.addEventListener("input",()=>{
+  const v=gPass.value; const s=(v.length>=8)+(/\d/.test(v))+(/[A-Z]/.test(v))+(/[^A-Za-z0-9]/.test(v)||v.length>=12);
+  bars.forEach((b,i)=>{b.classList.toggle("on",i<s);b.classList.toggle("good",s>=3&&i<s)});
+});
+$("fReg").addEventListener("submit",async e=>{
+  e.preventDefault(); const o=$("oReg"), f=e.target;
+  if(!gName.value.trim()){say(o,"Add your name or act name.",1);gName.focus();return}
+  if(!okEmail(gEmail.value)){say(o,"Enter an email address like name@example.com.",1);gEmail.focus();return}
+  if(gPass.value.length<8||!/\d/.test(gPass.value)){say(o,"Use at least 8 characters, including a number.",1);gPass.focus();return}
+  if(!gTerms.checked){say(o,"Tick the box to agree to the terms.",1);gTerms.focus();return}
+  const role=document.querySelector("[name=role]:checked").value;
+  busy(f,true); say(o,"Creating your account…");
+  try{
+    const r=await GEDB.signUp({email:gEmail.value,password:gPass.value,name:gName.value.trim(),role,city:gCity.value});
+    if(r.needsConfirm){ say(o,`Almost done. We sent a confirmation link to ${gEmail.value.trim()}. Open it to activate your account, then log in.`); busy(f,false); return; }
+    try{ sessionStorage.setItem("ge-fresh","1"); }catch(_){}
+    go(r.user,o,"Account created", role==="artist" ? "onboarding.html" : null);
+  }catch(x){ fail(o,x); busy(f,false); }
+});
+function go(u, o, verb, dest){
+  dest = dest || next || GE.dashFor(u.role);
+  say(o, `${verb}. Taking you there…`);
+  if(GE.reduce){ location.href = dest; return; }
+  gsap.to("#rec",{scale:1.25,duration:.5,ease:"back.in(2)"});
+  gsap.to(".auth-box",{y:-30,autoAlpha:0,duration:.45,delay:.35,onComplete:()=>location.href=dest});
+}
+$("demoNote").hidden = GEDB.live;
+GEDB.onRecovery(()=>show("new"));
+GEDB.ready.then(u=>{
+  if(location.hash.includes("type=recovery")) return show("new");
+  if(location.hash==="#confirmed" && !u) document.querySelector(".auth-box").insertAdjacentHTML("afterbegin",`<p class="notice" style="margin-bottom:22px">Email confirmed. Log in to continue.</p>`);
+  if(u && V["new"].hidden) document.querySelector(".auth-box").insertAdjacentHTML("afterbegin",`<p class="notice" style="margin-bottom:22px">You're logged in as ${GE.esc(u.name)}. <a href="${GE.dashFor(u.role)}">Go to your dashboard</a> or <a href="#" data-logout>log out</a>.</p>`);
+});
+{ const pr = new URLSearchParams(location.search).get("role"); const r = pr && document.querySelector(`[name=role][value="${pr.replace(/[^a-z]/g,"")}"]`); if(r) r.checked = true; }
+if(location.hash==="#register") show("reg");
+GE.motion();
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{
+  gsap.to("#rec",{rotation:360,duration:6,ease:"none",repeat:-1});
+  gsap.from(".auth-art .quote",{y:40,autoAlpha:0,duration:.9,delay:.2});
+});
+</script>
+</body></html>
