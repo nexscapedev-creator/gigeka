@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For organizers – GigEka</title>
+<meta name="description" content="GigEka helps you discover and book bands, DJs, vocalists and instrumentalists across Sri Lanka.">
+<link rel="canonical" href="https://gigeka-lk.vercel.app/for-organizers.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
+<meta property="og:title" content="For organizers – GigEka"><meta property="og:description" content="GigEka helps you discover and book bands, DJs, vocalists and instrumentalists across Sri Lanka.">
+<meta property="og:url" content="https://gigeka-lk.vercel.app/for-organizers.html"><meta property="og:image" content="https://gigeka-lk.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FECD04">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.benefits .card h3{margin-bottom:10px}
+.benefits .card .ico{width:56px;height:56px;border-radius:50%;border:3px solid var(--line);margin-bottom:16px;background:radial-gradient(circle,var(--ink) 0 14%,var(--gig) 16% 42%,var(--ink) 44%)}
+.benefits .card:nth-child(2) .ico{background:radial-gradient(circle,var(--ink) 0 14%,var(--cherry) 16% 42%,var(--ink) 44%)}
+.benefits .card:nth-child(3) .ico{background:radial-gradient(circle,var(--paper) 0 14%,var(--ink) 16% 42%,var(--gig) 44%)}
+@media (max-width:900px){.benefits{grid-template-columns:1fr}}
+.preview{background:var(--ink);color:var(--paper);border-block:3px solid var(--line);overflow:hidden}
+.preview-pin{min-height:100vh;display:grid;grid-template-columns:1fr 1.3fr;gap:5vw;align-items:center;width:var(--wrap);margin-inline:auto;padding:80px 0}
+.preview h2{color:var(--gig)}
+.preview .lede{margin:18px 0 26px}
+.mock{position:relative;aspect-ratio:4/3;border:3px solid var(--gig);border-radius:16px;background:#151515;padding:16px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:12px}
+.mock .m{background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:12px;font-size:.85rem;overflow:hidden}
+.mock .m b{display:block;font:400 1.05rem var(--display);margin-bottom:6px}
+.mock .m.wide{grid-column:1/-1;display:flex;gap:10px}
+.mock .m.wide div{flex:1;border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--gig)}
+.mock .m.wide div:nth-child(n+2){background:var(--card)}
+.mock .m.wide strong{display:block;font:400 1.4rem var(--display)}
+.mock .m ul{list-style:none;display:grid;gap:6px}
+.mock .m li{display:flex;justify-content:space-between;gap:6px;align-items:center}
+@media (max-width:900px){.preview-pin{grid-template-columns:1fr;min-height:0}}
+</style>
+<script>try{var t=localStorage.getItem("ge-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("ge-loaded"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" role="status" aria-label="Loading GigEka">
+  <div class="vx-bg" id="vxBg">
+    <div class="vx-band b1" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+    <div class="vx-band b2" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+  </div>
+  <div class="vx-stage" id="vxStage">
+    <div class="vx-eq" id="vxEq" aria-hidden="true"></div>
+    <svg class="vx-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="vx-ring-track" cx="50" cy="50" r="48" pathLength="100"/>
+      <circle class="vx-ring-prog" id="vxRing" cx="50" cy="50" r="48" pathLength="100"/>
+    </svg>
+    <div class="vx-record gk-disc" id="vxRecord" aria-hidden="true"><div class="gk-spin"><div class="gk-label"><svg class="gk-rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gkArcS" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text textLength="252" lengthAdjust="spacing"><textPath href="#gkArcS">GIGEKA ✦ DROP THE NEEDLE ✦ SIDE A ✦ 33⅓ RPM ✦</textPath></text></svg><img src="logo.webp" alt=""><i class="gk-hole"></i></div></div></div>
+    <div class="vx-arm" id="vxArm" aria-hidden="true"><i class="vx-pivot"></i><i class="vx-rod"></i><i class="vx-head"></i></div>
+  </div>
+  <div class="vx-status" aria-live="polite"><span class="vx-pct" id="vxPct">0%</span><span class="vx-msg dots" id="vxMsg">Getting the music ready</span></div>
+  <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
+</div><header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
+  <ul id="navlinks"><li><a href="discover.html">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html" aria-current="page">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</header>
+<div id="main" tabindex="-1"></div><main class="page">
+  <section class="phero black">
+    <div class="disc" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>For<br>organizers</h1>
+      <p class="lede">Find the right act, book it in one request and keep every detail of the night in one place.</p>
+      <div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="discover.html">Find an artist</a><a class="btn ghost" style="color:var(--paper);border-color:var(--paper)" href="dashboard-organizer.html">Preview the organizer dashboard</a></div>
+    </div>
+  </section>
+  <section class="section"><div class="wrap">
+    <h2>Why GigEka</h2>
+    <div class="benefits"><article class="card" data-paste><div class="ico" aria-hidden="true"></div><h3>Find talent faster</h3><p>Search and filter by category, location and budget, with portfolios and reviews to compare.</p></article><article class="card" data-paste><div class="ico" aria-hidden="true"></div><h3>Book without chasing</h3><p>One request carries the date, place, duration and requirements. Track its status instead of waiting on texts.</p></article><article class="card" data-paste><div class="ico" aria-hidden="true"></div><h3>Keep the night together</h3><p>Events hold their line-up, schedule, bookings and agreements, so nothing lives in a stray chat.</p></article></div>
+  </div></section>
+  <section class="preview" id="preview">
+    <div class="preview-pin">
+      <div><h2>Every event, under control</h2><p class="lede">See pending requests, confirmed line-ups and your upcoming events at a glance in the organizer dashboard.</p><a class="btn" href="dashboard-organizer.html">Open the dashboard preview</a></div>
+      <div class="mock" aria-hidden="true"><div class="m wide"><div><span>Events</span><strong>4</strong></div><div><span>Pending</span><strong>2</strong></div><div><span>Confirmed</span><strong>6</strong></div></div><div class="m"><b>Bookings</b><ul><li>Ruwan &amp; The Monsoons <span class="st confirmed">Yes</span></li><li>Coconut Horns <span class="st requested">Sent</span></li><li>Hela Drums <span class="st discussing">Talking</span></li></ul></div><div class="m"><b>Upcoming</b><ul><li>Lakeside reception <span>5 Dec</span></li><li>Jazz night <span>12 Dec</span></li><li>Staff party <span>19 Dec</span></li></ul></div><div class="m"><b>Shortlist</b><p>5 artists saved</p></div><div class="m"><b>Checklist</b><div class="meter"><i style="width:60%"></i></div><p style="margin-top:6px">3 of 5 covered</p></div></div>
+    </div>
+  </section>
+  <section class="section"><div class="wrap" style="max-width:900px">
+    <h2 style="margin-bottom:30px">Getting started</h2>
+    <ol class="steps"><li><div><h3>Sign up as an organizer</h3><p>Choose the organizer role. Venues can join too.</p></div></li><li><div><h3>Create your event</h3><p>Date, venue, city and what you need.</p></div></li><li><div><h3>Shortlist artists</h3><p>Save the acts you like while you compare.</p></div></li><li><div><h3>Send booking requests</h3><p>One request per artist, all linked to the event.</p></div></li><li><div><h3>Confirm and run the night</h3><p>Track statuses, then review after the show.</p></div></li></ol>
+  </div></section>
+  <section class="section" style="padding-top:0"><div class="wrap" style="max-width:900px">
+    <h2 style="margin-bottom:30px">Questions</h2><details class="faq"><summary>Can venues use GigEka?</summary><p>Yes. Venues can sign up as organizers and book artists for their own events.</p></details><details class="faq"><summary>Can I book more than one artist for an event?</summary><p>Yes. Send a request to each artist and they'll all appear in the event's line-up.</p></details><details class="faq"><summary>What happens if an artist cancels?</summary><p>The booking moves to Cancelled for both of you and you can send a new request to another artist straight away.</p></details>
+  </div></section>
+  <section class="band"><div class="wrap"><h2>Join GigEka</h2><p class="lede">It's free to search artists and send booking requests.</p><div class="ctas"><a class="btn dark" href="login.html?role=organizer#register">Create an organizer account</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><img src="logo.webp" alt="GigEka" width="102" height="70"><p style="margin-top:14px;max-width:18em">Bringing every gig together. Artist discovery and booking for Sri Lanka's live scene.</p></div>
+    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover artists</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
+    <div><h4>Perform</h4><ul><li><a href="for-artists.html">For artists</a></li><li><a href="login.html?role=artist#register">Create a profile</a></li><li><a href="dashboard-artist.html">Artist dashboard</a></li><li><a href="copyright.html">Copyright &amp; licensing</a></li></ul></div>
+    <div><h4>GigEka</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="dashboard-organizer.html">Organizer dashboard</a></li></ul></div>
+  </div>
+  <small>© <span data-year>2026</span> GigEka. Profiles marked "Sample" show how GigEka works and aren't real artists.</small>
+</div></footer>
+<div class="spinner" aria-hidden="true"></div><script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="config.js"></script>
+<script>if(window.GE_CONFIG&&GE_CONFIG.supabaseUrl&&GE_CONFIG.supabaseKey)document.write('<script src="assets/js/supabase.js"><\/script>')</script>
+<script src="samples.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+GE.motion();
+gsap.matchMedia().add("(min-width: 901px) and (prefers-reduced-motion: no-preference)",()=>{
+  gsap.timeline({scrollTrigger:{trigger:"#preview",start:"top top",end:"+=110%",pin:".preview-pin",scrub:1}})
+    .from(".mock",{rotationX:30,rotationY:-20,scale:.8,transformPerspective:900,ease:"none"})
+    .from(".mock .m",{y:()=>gsap.utils.random(-200,200),x:()=>gsap.utils.random(-160,160),rotation:()=>gsap.utils.random(-25,25),autoAlpha:0,stagger:.1,ease:"back.out(1.4)"},0);
+});
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{
+  gsap.from(".steps li",{x:-50,autoAlpha:0,stagger:.12,duration:.7,scrollTrigger:{trigger:".steps",start:"top 75%"}});
+});
+</script>
+</body></html>
