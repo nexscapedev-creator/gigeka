@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard-artist.html
+Disallow: /dashboard-organizer.html
+Disallow: /onboarding.html
+Sitemap: https://gigeka-lk.vercel.app/sitemap.xml
