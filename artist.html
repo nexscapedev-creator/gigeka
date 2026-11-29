@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist profile – GigEka</title>
+<meta name="description" content="See an artist's profile, availability and reviews, and send a booking request on GigEka.">
+<link rel="canonical" href="https://gigeka-lk.vercel.app/artist.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
+<meta property="og:title" content="Artist profile – GigEka"><meta property="og:description" content="See an artist's profile, availability and reviews, and send a booking request on GigEka.">
+<meta property="og:url" content="https://gigeka-lk.vercel.app/artist.html"><meta property="og:image" content="https://gigeka-lk.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FECD04">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.ahero{position:relative;overflow:hidden;border-bottom:3px solid var(--line);min-height:62vh;display:flex;align-items:flex-end}
+.ahero .art{position:absolute;inset:0}
+.ahero .art .shape:first-child{width:62vw!important;right:-14vw!important;top:-30vw!important}
+.ahero .art .shape:nth-child(2){width:24vw!important;right:8vw!important;top:6vh!important}
+.ahero .wrap{position:relative;z-index:1;padding:120px 0 40px}
+.ahero h1{font-size:clamp(3rem,9vw,8.5rem);max-width:10em}
+.ahero h1 .w{display:inline-block}
+.ahero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ahero .tags span{background:var(--paper);color:var(--ink)}
+.ahero .crumb{font-weight:600;margin-bottom:16px}
+.alayout{display:grid;grid-template-columns:1fr 380px;gap:44px;align-items:start}
+@media (max-width:980px){.alayout{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 10px}
+.facts div{border:3px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}
+.facts b{display:block;font:400 1.5rem var(--display)}
+@media (max-width:600px){.facts{grid-template-columns:1fr 1fr}}
+.block{padding:44px 0;border-top:3px solid var(--line)}
+.block:first-child{border-top:0;padding-top:0}
+.block h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:20px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:150px;gap:14px}
+.gallery .g{border:3px solid var(--line);border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;font-weight:800;font-size:.88rem}
+.gallery .g:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery .g .tag{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:.1em .6em;position:relative;z-index:1}
+.gallery .g.vid::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:var(--paper);border:3px solid var(--line);
+  -webkit-mask:none;clip-path:none;box-shadow:inset 0 0 0 0 #000}
+.gallery .g.vid::before{content:"";position:absolute;left:calc(50% + 3px);top:50%;translate:-50% -50%;z-index:2;border-left:18px solid var(--line);border-top:11px solid transparent;border-bottom:11px solid transparent}
+@media (max-width:600px){.gallery{grid-template-columns:1fr 1fr}}
+.tracks-list{list-style:none;border-top:3px solid var(--line)}
+.tracks-list li{display:grid;grid-template-columns:50px 1fr auto;gap:12px;padding:14px 0;border-bottom:2px dashed var(--line);align-items:center}
+.tracks-list .n{font:400 1.3rem var(--display)}
+.wave{display:flex;gap:2px;align-items:center;height:26px;margin-top:6px}
+.wave i{width:3px;background:var(--ink);border-radius:2px;opacity:.75}
+.book{position:sticky;top:92px;scroll-margin-top:110px;border:3px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:8px 8px 0 var(--shade);overflow:hidden}
+.book header{background:var(--ink);color:var(--gig);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.book header b{font:400 1.4rem var(--display)}
+.book .pad{padding:20px;display:grid;gap:14px}
+.pkg{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--card)}
+.pkg:has(input:checked){background:var(--gig);box-shadow:3px 3px 0 var(--shade)}
+.pkg input{width:20px;height:20px;accent-color:var(--ink)}
+.pkg b{display:block}
+.pkg small{color:var(--sub)}
+.pkg strong{white-space:nowrap}
+.cal{border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.cal header{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px;background:none;color:var(--ink);padding:0}
+.cal header button{border:2px solid var(--line);border-radius:8px;background:var(--paper);width:32px;height:32px;cursor:pointer;font-weight:800}
+.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.82rem}
+.cal .grid .h{font-weight:800}
+.cal .grid button{border:2px solid transparent;border-radius:8px;padding:5px 0;background:var(--paper);cursor:pointer;font-weight:600}
+.cal .grid button.booked{background:repeating-linear-gradient(45deg,#ddd 0 4px,#c9c9c9 4px 8px);color:#888;cursor:not-allowed;text-decoration:line-through}
+.cal .grid button[aria-pressed="true"]{border-color:var(--line);background:var(--gig)}
+.cal .legend{display:flex;gap:14px;font-size:.8rem;margin-top:8px}
+.review{border:3px solid var(--line);border-radius:14px;padding:18px;background:var(--paper);box-shadow:5px 5px 0 var(--shade)}
+.review .top{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.notfound{padding:160px 0;text-align:center}
+.embed{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.embed iframe{width:100%;height:100%;border:0;display:block}
+.embed.sc{aspect-ratio:auto;height:166px}
+.audio-box{border:3px solid var(--line);border-radius:14px;padding:16px;background:var(--paper)}
+.audio-box audio{width:100%}
+.ph-big{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper-2);display:flex;justify-content:center}
+.ph-big img{width:auto;height:auto;max-width:100%;max-height:620px;object-fit:contain}
+</style>
+<script>try{var t=localStorage.getItem("ge-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("ge-loaded"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" role="status" aria-label="Loading GigEka">
+  <div class="vx-bg" id="vxBg">
+    <div class="vx-band b1" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+    <div class="vx-band b2" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+  </div>
+  <div class="vx-stage" id="vxStage">
+    <div class="vx-eq" id="vxEq" aria-hidden="true"></div>
+    <svg class="vx-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="vx-ring-track" cx="50" cy="50" r="48" pathLength="100"/>
+      <circle class="vx-ring-prog" id="vxRing" cx="50" cy="50" r="48" pathLength="100"/>
+    </svg>
+    <div class="vx-record gk-disc" id="vxRecord" aria-hidden="true"><div class="gk-spin"><div class="gk-label"><svg class="gk-rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gkArcS" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text textLength="252" lengthAdjust="spacing"><textPath href="#gkArcS">GIGEKA ✦ DROP THE NEEDLE ✦ SIDE A ✦ 33⅓ RPM ✦</textPath></text></svg><img src="logo.webp" alt=""><i class="gk-hole"></i></div></div></div>
+    <div class="vx-arm" id="vxArm" aria-hidden="true"><i class="vx-pivot"></i><i class="vx-rod"></i><i class="vx-head"></i></div>
+  </div>
+  <div class="vx-status" aria-live="polite"><span class="vx-pct" id="vxPct">0%</span><span class="vx-msg dots" id="vxMsg">Getting the music ready</span></div>
+  <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
+</div><header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
+  <ul id="navlinks"><li><a href="discover.html" aria-current="page">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</header>
+<div id="main" tabindex="-1"></div><main class="page" id="artistPage"></main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><img src="logo.webp" alt="GigEka" width="102" height="70"><p style="margin-top:14px;max-width:18em">Bringing every gig together. Artist discovery and booking for Sri Lanka's live scene.</p></div>
+    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover artists</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
+    <div><h4>Perform</h4><ul><li><a href="for-artists.html">For artists</a></li><li><a href="login.html?role=artist#register">Create a profile</a></li><li><a href="dashboard-artist.html">Artist dashboard</a></li><li><a href="copyright.html">Copyright &amp; licensing</a></li></ul></div>
+    <div><h4>GigEka</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="dashboard-organizer.html">Organizer dashboard</a></li></ul></div>
+  </div>
+  <small>© <span data-year>2026</span> GigEka. Profiles marked "Sample" show how GigEka works and aren't real artists.</small>
+</div></footer>
+<div class="spinner" aria-hidden="true"></div><script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="config.js"></script>
+<script>if(window.GE_CONFIG&&GE_CONFIG.supabaseUrl&&GE_CONFIG.supabaseKey)document.write('<script src="assets/js/supabase.js"><\/script>')</script>
+<script src="samples.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+const root = document.getElementById("artistPage");
+const E = GE.esc, T = GE.t;
+const sampleReviews = [
+  ["Dilini, wedding organizer","Arrived early, sound-checked without fuss and had every aunty on the dance floor by nine."],
+  ["Kasun, corporate events","Clear package, clear invoice, no surprises on the night. We've booked again for next year."],
+  ["Priya, festival booker","Great energy and easy to coordinate with. They shared their tech rider the day we confirmed."]
+];
+const pkgs = a => [
+  ["Short set","About 45 minutes", a.p],
+  ["Full show","Two sets with a break", Math.round(a.p*1.6/5000)*5000],
+  ["All night","Up to 4 hours", Math.round(a.p*2.4/5000)*5000]
+];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function seeded(id){ let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0; return ()=> (h=(h*1103515245+12345)>>>0)/4294967296; }
+const now = new Date(); let calM = now.getMonth(), calY = now.getFullYear(), pickDate = null, busy = new Set();
+function cal(a){
+  const first = new Date(calY,calM,1).getDay(), days = new Date(calY,calM+1,0).getDate(), today = GEDB.today();
+  const name = new Date(calY,calM,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+  const rnd = a.sample ? seeded(a.id+calM) : null;
+  let cells = ["S","M","T","W","T","F","S"].map(d=>`<span class="h">${d}</span>`).join("") + "<span></span>".repeat(first);
+  for(let d=1; d<=days; d++){ const k = iso(new Date(calY,calM,d)); const past = k < today; const booked = !past && (a.sample ? rnd()<.28 : busy.has(k));
+    cells += past ? `<button type="button" disabled style="opacity:.35">${d}</button>`
+      : booked ? `<button type="button" class="booked" disabled aria-label="${d}: unavailable">${d}</button>`
+      : `<button type="button" aria-pressed="${pickDate===k}" data-day="${k}" aria-label="${d}: available">${d}</button>`; }
+  const atStart = calY===now.getFullYear() && calM===now.getMonth();
+  return `<header><button type="button" data-cal="-1" aria-label="Previous month" ${atStart?"disabled":""}>‹</button><span>${name}</span><button type="button" data-cal="1" aria-label="Next month">›</button></header>
+    <div class="grid">${cells}</div><div class="legend"><span>Tap an open date to pick it</span><span style="text-decoration:line-through;color:#888">Unavailable</span></div>`;
+}
+function media(a){
+  const u = a.clip || ""; let m;
+  if((m = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)))
+    return `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Video from ${E(a.n)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  if(/^https:\/\/(on\.)?soundcloud\.com\//.test(u))
+    return `<div class="embed sc"><iframe src="https://w.soundcloud.com/player/?url=${encodeURIComponent(u)}&color=%23e0362c&visual=false" title="Audio from ${E(a.n)}" loading="lazy"></iframe></div>`;
+  if(GE.isAudio(u) && /^https:/.test(u)) return `<div class="audio-box"><p style="font-weight:800;margin-bottom:8px">Listen</p><audio controls preload="none" src="${E(u)}"></audio></div>`;
+  if(/^https:/.test(u)) return `<p><a class="btn ghost" href="${E(u)}" target="_blank" rel="noopener">Watch or listen to a sample</a></p>`;
+  return "";
+}
+async function page(){
+  await GEDB.ready;
+  const id = decodeURIComponent(location.hash.slice(1));
+  const a = id ? await GEDB.getArtist(id) : null;
+  if(!a){ root.innerHTML = `<div class="notfound wrap"><h1>Artist not found</h1><p class="lede" style="margin:20px auto">That profile doesn't exist or isn't public yet. Browse everyone on GigEka instead.</p><a class="btn" href="discover.html">Discover artists</a></div>`; return; }
+  document.title = `${a.n} – GigEka`;
+  const desc = document.querySelector('meta[name=description]'); if(desc) desc.content = `${a.n}: ${a.c} from ${a.l}. ${a.bio.slice(0,120)}`;
+  [busy] = await Promise.all([GEDB.blocked(a)]);
+  const revs = await GEDB.reviews(a);
+  const dark = ["#000","#1A1A1A","#E0362C"].includes(a.bg);
+  const rnd = seeded(a.id);
+  const wave = () => Array.from({length:48},()=>`<i style="height:${20+rnd()*80}%"></i>`).join("");
+  const all = await GEDB.listArtists();
+  const similar = all.filter(x=>x.c===a.c && x.id!==a.id).slice(0,3);
+  const on = GE.saved.has(a.id), own = GEDB.user() && a.owner === GEDB.user().id;
+  const mediaHtml = media(a);
+  const reviewHtml = a.sample
+    ? sampleReviews.map(r=>`<article class="review" data-paste><div class="top"><b>${r[0]}</b><span class="stars"><i>★★★★★</i></span></div><p>${r[1]}</p></article>`).join("")
+    : (revs && revs.length ? revs.map(r=>`<article class="review" data-paste><div class="top"><b>${E(r.author_name)}</b><span class="stars"><i aria-hidden="true">${"★".repeat(r.rating)}</i><span class="sr">${r.rating} out of 5</span></span></div>${r.body?`<p>${E(r.body)}</p>`:""}<small class="muted">${GE.dparts(r.created_at.slice(0,10)).m} ${GE.dparts(r.created_at.slice(0,10)).y}</small></article>`).join("")
+       : `<p class="muted">No reviews yet. Reviews come only from organizers who booked through GigEka.</p>`);
+  root.innerHTML = `
+  <section class="ahero" style="background:${E(a.bg)};color:${dark?"#E9E8E4":"#000"}">
+    <div class="art" aria-hidden="true">${GE.art(a,true)}</div>
+    <div class="wrap">
+      <p class="crumb"><a href="discover.html">${T("Discover artists")}</a> / ${E(T(a.c+"s"))}</p>
+      <h1>${E(a.n).split(" ").map(w=>`<span class="w">${w}</span>`).join(" ")}</h1>
+      <div class="tags"><span class="pill">${E(T(a.c))}</span><span class="pill">${E(a.l)}</span>${a.g.map(g=>`<span class="pill">${E(g)}</span>`).join("")}${a.verified?`<span class="vbadge">✓ ${T("Verified")}</span>`:""}${a.sample?`<span class="pill" style="background:var(--ink);color:var(--paper)">${T("Sample")} profile</span>`:""}</div>
+      <ul class="hero-facts">
+        <li>${T("From")}<b>${GE.fmt(a.p)}</b></li>
+        <li>${T("Rating")}<b>${a.rv ? a.r.toFixed(1)+" ★" : T("New")}</b></li>
+        ${a.yrs?`<li>${T("Experience")}<b>${E(a.yrs)} yrs</b></li>`:""}
+        ${a.size?`<li>${T("Line-up")}<b>${E(a.size)}</b></li>`:""}
+        <li><a class="btn" href="#book">${T("Book this act")}</a></li>
+      </ul>
+      ${own?`<p style="margin-top:16px"><a class="btn sm ghost" href="onboarding.html">${T("Edit profile")}</a></p>`:""}
+    </div>
+  </section>
+  <section class="section" style="padding-top:56px">
+    <div class="wrap alayout">
+      <div>
+        <div class="block">
+          <h2>${T("About")}</h2>
+          <p class="lede" style="white-space:pre-line">${E(a.bio)}</p>
+          <div class="facts">
+            <div><span>Rating</span><b>${a.rv ? a.r.toFixed(1)+" ★" : "New"}</b></div>
+            <div><span>${T("Reviews")}</span><b>${a.rv}</b></div>
+            <div><span>Experience</span><b>${a.yrs ? a.yrs+" yrs" : "–"}</b></div>
+            <div><span>Line-up</span><b style="font-size:1.05rem;line-height:1.2;margin-top:4px">${E(a.size||"–")}</b></div>
+          </div>
+          ${a.ev && a.ev.length ? `<p style="margin-top:14px"><b>Plays at:</b> ${a.ev.map(x=>E(T(x))).join(", ")}</p>` : ""}
+        </div>
+        ${a.sample ? `<div class="block">
+          <h2>${T("Portfolio")}</h2>
+          <div class="gallery" data-anim="gallery">
+            ${[["Live at a beach wedding","vid"],["Stage photo",""],["Crowd shot",""],["Behind the scenes",""],["Festival set","vid"]].map((g,i)=>`
+              <div class="g ${g[1]}" style="background:${[a.bg,a.s,"#DCDAD4","#000",a.s][i]}"><div class="halftone"></div><span class="tag">${g[0]}</span></div>`).join("")}
+          </div>
+          <p class="muted" style="margin-top:12px;font-size:.9rem">On real profiles, artists show their own photos, audio and video here.</p>
+        </div>
+        <div class="block">
+          <h2>Sample setlist</h2>
+          <ol class="tracks-list">
+            ${["Opening medley","Crowd favourite","Slow dance","Dance-floor closer"].map((t,i)=>`<li><span class="n">A${i+1}</span><div><b>${t}</b><div class="wave" aria-hidden="true">${wave()}</div></div><span class="muted">${["6:40","4:12","3:55","8:05"][i]}</span></li>`).join("")}
+          </ol>
+        </div>` : (a.photo || mediaHtml ? `<div class="block"><h2>${T("Portfolio")}</h2><div style="display:grid;gap:18px">
+            ${mediaHtml}${a.photo?`<div class="ph-big"><img src="${E(GE.safeUrl(a.photo))}" alt="${E(a.n)}" loading="lazy"></div>`:""}</div></div>` : "")}
+        <div class="block">
+          <h2>${T("Reviews")}</h2>
+          <div class="grid2" style="grid-template-columns:1fr">${reviewHtml}</div>
+          <p class="muted" style="margin-top:12px;font-size:.9rem">Only organizers who completed a booking can leave a review.</p>
+        </div>
+      </div>
+      <aside class="book" id="book" aria-label="${T("Book this act")}: ${E(a.n)}">
+        <header><b>${T("Book this act")}</b><button class="save" style="position:static" aria-pressed="${on}" data-save="${E(a.id)}" data-name="${E(a.n)}" aria-label="${on?T("Remove"):T("Save")} ${E(a.n)}">${on?"♥":"♡"}</button></header>
+        <div class="pad">
+          <fieldset style="border:0;display:grid;gap:10px"><legend style="font-weight:800;margin-bottom:8px">${T("Choose a package")}</legend>
+            ${pkgs(a).map((p,i)=>`<label class="pkg"><input type="radio" name="pkg" value="${p[0]}" ${i===1?"checked":""}><span><b>${p[0]}</b><small>${p[1]}</small></span><strong>${GE.fmt(p[2])}</strong></label>`).join("")}
+          </fieldset>
+          <div class="cal" id="cal">${cal(a)}</div>
+          <button class="btn" id="reqBtn">${T("Request booking")}</button>
+          <p class="muted" style="font-size:.85rem">Prices are a guide. The artist confirms the final amount when they accept. Payment is arranged directly with the artist for now.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  ${similar.length?`<section class="section" style="background:var(--paper-2);border-top:3px solid var(--line)">
+    <div class="wrap"><h2 style="margin-bottom:30px">More ${E(T(a.c+"s")).toLowerCase()}</h2>
+      <div class="posters">${similar.map(s=>GE.poster(s).replace('class="poster"','class="poster" data-paste')).join("")}</div></div>
+  </section>`:""}`;
+  root.querySelector("#cal").addEventListener("click",e=>{
+    const m = e.target.closest("[data-cal]"); if(m && !m.disabled){ calM += +m.dataset.cal; if(calM>11){calM=0;calY++} if(calM<0){calM=11;calY--} root.querySelector("#cal").innerHTML=cal(a); return; }
+    const d = e.target.closest("[data-day]"); if(d){ pickDate=d.dataset.day; root.querySelectorAll("[data-day]").forEach(b=>b.setAttribute("aria-pressed",b===d)); }
+  });
+  root.querySelector("#reqBtn").addEventListener("click",()=>{
+    const pk = root.querySelector("[name=pkg]:checked");
+    GE.openBooking(a.id, {day:pickDate, pkg: pk ? pk.value : ""});
+  });
+  scrollTo(0,0);
+  anim();
+}
+let mm;
+function anim(){
+  if(mm) mm.revert();
+  ScrollTrigger.getAll().forEach(t=>t.kill());
+  mm = GE.motion();
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{
+    gsap.from(".ahero h1 .w",{yPercent:120,rotation:6,autoAlpha:0,stagger:.08,duration:.8,ease:"back.out(1.4)"});
+    gsap.to(".ahero h1",{yPercent:-30,ease:"none",scrollTrigger:{trigger:".ahero",start:"top top",end:"bottom top",scrub:true}});
+    if(document.querySelector(".ahero .shape:nth-child(2)")) gsap.to(".ahero .shape:nth-child(2)",{rotation:720,ease:"none",scrollTrigger:{trigger:".ahero",start:"top top",end:"bottom top",scrub:true}});
+    if(document.querySelector(".ahero .hero-ph")) gsap.from(".ahero .hero-ph",{yPercent:20,autoAlpha:0,duration:.9,ease:"power3.out"});
+    if(document.querySelector(".gallery")) gsap.from(".gallery .g",{scale:.8,autoAlpha:0,rotation:()=>gsap.utils.random(-6,6),stagger:.08,duration:.6,ease:"back.out(1.6)",scrollTrigger:{trigger:".gallery",start:"top 80%"}});
+    gsap.utils.toArray(".wave").forEach(w=>gsap.from(w.children,{scaleY:0,transformOrigin:"center",stagger:.01,duration:.4,scrollTrigger:{trigger:w,start:"top 90%"}}));
+    gsap.from(".book .pkg",{x:40,autoAlpha:0,stagger:.1,duration:.6,delay:.3});
+  });
+}
+addEventListener("hashchange", page);
+page();
+</script>
+</body></html>
