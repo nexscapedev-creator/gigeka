@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discover artists – GigEka</title>
-<meta name="description" content="Browse and book bands, DJs, vocalists and instrumentalists across Sri Lanka. Filter by city, genre, budget, date and event type.">
+<title>Discover artists, crew &amp; venues – GigEka</title>
+<meta name="description" content="Find bands, DJs, singers, dancers, MCs, sound &amp; lighting crews, photographers and venues across Sri Lanka.">
 <link rel="canonical" href="https://gigeka-lk.vercel.app/discover.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
-<meta property="og:title" content="Discover artists – GigEka"><meta property="og:description" content="Browse and book bands, DJs, vocalists and instrumentalists across Sri Lanka. Filter by city, genre, budget, date and event type.">
+<meta property="og:title" content="Discover artists, crew &amp; venues – GigEka"><meta property="og:description" content="Find bands, DJs, singers, dancers, MCs, sound &amp; lighting crews, photographers and venues across Sri Lanka.">
 <meta property="og:url" content="https://gigeka-lk.vercel.app/discover.html"><meta property="og:image" content="https://gigeka-lk.vercel.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,7 +61,7 @@
   <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
 </div><header class="nav" id="nav">
   <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
-  <ul id="navlinks"><li><a href="discover.html" aria-current="page">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <ul id="navlinks"><li><a href="discover.html" aria-current="page">Discover</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
   <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
 </header>
@@ -69,27 +69,36 @@
   <section class="phero yellow">
     <div class="disc" aria-hidden="true"></div>
     <div class="wrap">
-      <h1>Discover<br>artists</h1>
-      <p class="lede">Bands, DJs, vocalists and instrumentalists across Sri Lanka. Filter by what your event needs, save a shortlist, and send a booking request.</p>
+      <h1 id="dTitle">Discover<br>artists</h1>
+      <p class="lede" id="dLede">Bands, DJs, singers, dancers and MCs across Sri Lanka. Filter by what your event needs, save a shortlist, and send a booking request.</p>
       <form class="searchbig" role="search" onsubmit="return false">
-        <label class="sr" for="q">Search by artist or band name</label>
-        <input id="q" type="search" placeholder="Search by artist or band name">
+        <label class="sr" for="q">Search by name</label>
+        <input id="q" type="search" placeholder="Search artists, crew or venues by name">
       </form>
     </div>
   </section>
 
-  <section class="section" style="padding-top:50px">
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <div class="side-tabs" role="tablist" aria-label="What you're looking for" id="sideTabs">
+        <button role="tab" type="button" data-side="artist" aria-selected="true">Artists</button>
+        <button role="tab" type="button" data-side="crew" aria-selected="false">Crew</button>
+        <button role="tab" type="button" data-side="venue" aria-selected="false">Venues</button>
+      </div>
+      <p class="notice pick-bar" id="pickBar" hidden></p>
+    </div>
     <div class="wrap disc-layout">
       <aside>
         <button class="btn ghost ftoggle" id="ftoggle" aria-expanded="false" aria-controls="fbox" style="margin-bottom:18px">Show filters</button>
         <div class="filter-box" id="fbox">
           <h2>Filters</h2>
           <fieldset><legend>Category</legend><div class="chips" id="cats"></div></fieldset>
-          <fieldset><legend>Genre</legend><div id="genres" style="display:grid;gap:6px;max-height:210px;overflow:auto"></div></fieldset>
+          <fieldset><legend id="gLeg">Genre or style</legend><div id="genres" style="display:grid;gap:6px;max-height:210px;overflow:auto"></div></fieldset>
+          <label class="field" id="capBox" hidden>Guests<select id="cap"><option value="0">Any size</option><option value="100">100 or more</option><option value="250">250 or more</option><option value="400">400 or more</option></select></label>
           <label class="field">City<select id="loc"><option value="Anywhere">Anywhere</option></select></label>
           <label class="field">Event type<select id="evt"><option value="">Any</option><option>Wedding</option><option>Corporate</option><option>Party</option><option>Festival</option><option>Cultural</option><option>Concert</option></select></label>
           <label class="field">Free on date<input type="date" id="onDate"></label>
-          <label class="field">Budget up to <output id="bOut">LKR 200,000</output><input type="range" id="budget" min="30000" max="200000" step="5000" value="200000"></label>
+          <label class="field">Budget up to <output id="bOut">LKR 200,000</output><input type="range" id="budget" min="20000" max="200000" step="5000" value="200000"></label>
           <fieldset><legend>Minimum rating</legend>
             <label class="ck"><input type="radio" name="rate" value="0" checked> Any</label>
             <label class="ck"><input type="radio" name="rate" value="4.5"> 4.5 and up</label>
@@ -108,23 +117,23 @@
           </label>
         </div>
         <div class="posters" id="grid"></div>
-        <p class="muted" id="sampleNote" style="margin-top:26px;font-size:.92rem" hidden>Profiles marked "Sample" show how GigEka works. Real artists appear first as they join.</p>
+        <p class="muted" id="sampleNote" style="margin-top:26px;font-size:.92rem" hidden>Profiles marked "Sample" show how GigEka works. Real listings appear first as they join.</p>
       </div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
-      <h2>Perform? Get listed.</h2>
+      <h2>Perform, run a crew or own a venue? Get listed.</h2>
       <p class="lede">Build a profile organizers can actually book from.</p>
-      <div class="ctas"><a class="btn dark" href="for-artists.html">How it works for artists</a></div>
+      <div class="ctas"><a class="btn dark" href="login.html?role=artist#register">List as an artist</a><a class="btn dark" href="login.html?role=crew#register">List your crew</a><a class="btn dark" href="login.html?role=venue#register">List your venue</a></div>
     </div>
   </section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div><img src="logo.webp" alt="GigEka" width="102" height="70"><p style="margin-top:14px;max-width:18em">Bringing every gig together. Artist discovery and booking for Sri Lanka's live scene.</p></div>
-    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover artists</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
+    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
     <div><h4>Perform</h4><ul><li><a href="for-artists.html">For artists</a></li><li><a href="login.html?role=artist#register">Create a profile</a></li><li><a href="dashboard-artist.html">Artist dashboard</a></li><li><a href="copyright.html">Copyright &amp; licensing</a></li></ul></div>
     <div><h4>GigEka</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="dashboard-organizer.html">Organizer dashboard</a></li></ul></div>
   </div>
@@ -141,28 +150,62 @@
 (async () => {
 const $ = id => document.getElementById(id);
 const grid = $("grid");
-grid.innerHTML = `<div class="empty">Loading artists…</div>`;
+grid.innerHTML = `<div class="empty">Loading…</div>`;
 await GEDB.ready;
-let A = [];
-try{ A = await GEDB.listArtists(); }catch(x){ console.error(x); }
-const cats = ["All","Band","DJ","Vocalist","Instrumental"];
-const genres = [...new Set(A.flatMap(a=>a.g))].sort((x,y)=>x.localeCompare(y));
-const cities = [...new Set(A.map(a=>a.l))].sort();
-const maxP = Math.max(200000, ...A.map(a=>a.p||0)); const maxR = Math.ceil(maxP/10000)*10000;
-const qs = new URLSearchParams(location.search);
-const st = {cat:"All", g:new Set(), loc:"Anywhere", ev:qs.get("event")||"", day:"", max:maxR, rate:0, ver:false, saved:false, q:qs.get("q")||"", sort:"rating"};
+let ALL = [];
+try{ ALL = await GEDB.listArtists(); }catch(x){ console.error(x); }
+const S = GE.SIDES, qs = new URLSearchParams(location.search);
+const TXT = {
+  artist:{title:"Discover<br>artists", lede:"Bands, DJs, singers, dancers and MCs across Sri Lanka. Filter by what your event needs, save a shortlist, and send a booking request.", gLeg:"Genre or style", one:"artist", many:"artists", none:"No artists match those filters. Try a wider budget, another city or fewer genres."},
+  crew:{title:"Discover<br>crew", lede:"Sound and lighting teams, photographers and videographers who make the night look and sound right.", gLeg:"Services", one:"crew listing", many:"crew listings", none:"No crew match those filters. Try a wider budget or another city."},
+  venue:{title:"Discover<br>venues", lede:"Ballrooms, halls, clubs and gardens ready for your next event. Check capacity, then send an enquiry.", gLeg:"Features", one:"venue", many:"venues", none:"No venues match those filters. Try a bigger budget, another city or a smaller guest count."}
+};
+const qCat = qs.get("cat");
+const st = {side: (qCat && GE.sideOf(qCat)) || (S[qs.get("tab")] ? qs.get("tab") : "artist"), cat:"All", g:new Set(), loc:qs.get("city")||"Anywhere", ev:qs.get("event")||"", day:qs.get("day")||"", max:0, rate:0, ver:false, saved:false, q:qs.get("q")||"", sort:"rating", cap:0};
+if(qCat && S[st.side].cats.some(c=>c[0]===qCat)) st.cat = qCat;
 const busyCache = {};
-$("cats").innerHTML = cats.map(c=>`<button type="button" class="chip" aria-pressed="${c==="All"}" data-c="${c}">${GE.t(c==="All"?"All":c+"s")}</button>`).join("");
-$("genres").innerHTML = genres.map(g=>`<label class="ck"><input type="checkbox" value="${GE.esc(g)}"> ${GE.esc(g)}</label>`).join("") || `<span class="muted">No genres yet</span>`;
+const cities = [...new Set(ALL.map(a=>a.l))].sort();
 $("loc").insertAdjacentHTML("beforeend", cities.map(c=>`<option>${GE.esc(c)}</option>`).join(""));
-const bud = $("budget"); bud.max = maxR; bud.value = maxR; $("bOut").textContent = GE.fmt(maxR);
-$("q").value = st.q; $("evt").value = st.ev; $("onDate").min = GEDB.today();
-$("sampleNote").hidden = !A.some(a=>a.sample);
+if(st.loc !== "Anywhere" && !cities.includes(st.loc)) $("loc").insertAdjacentHTML("beforeend", `<option>${GE.esc(st.loc)}</option>`);
+$("q").value = st.q; $("evt").value = st.ev; $("onDate").min = GEDB.today(); $("onDate").value = st.day; $("loc").value = st.loc;
+$("sampleNote").hidden = !ALL.some(a=>a.sample);
+const bud = $("budget");
+let A = [], maxR = 200000;
+
+/* choosing someone for a slot in one of the organiser's events */
+let plan = null, slot = null;
+if(qs.get("plan")){
+  const u = GEDB.user();
+  if(u && !GE.isLister(u.role)){ plan = await GEDB.getEvent(qs.get("plan")); slot = plan && (plan.slots||[]).find(x=>x.id===qs.get("slot")); }
+  if(plan){
+    const p = GE.dparts(plan.day);
+    $("pickBar").hidden = false;
+    $("pickBar").innerHTML = `Choosing <b>${GE.esc(slot ? slot.label : "someone")}</b> for <b>${GE.esc(plan.name)}</b> · ${p.wd} ${p.d} ${p.m}${plan.city?" · "+GE.esc(plan.city):""}. Only people free that day are shown. <a href="event-plan.html#${encodeURIComponent(plan.id)}">Back to your event</a>`;
+    window.GE_BOOK_CTX = () => ({event:plan, slot});
+  }
+}
+
+function setSide(side, keepCat){
+  st.side = side; if(!keepCat) st.cat = "All"; st.g.clear();
+  document.querySelectorAll("#sideTabs [data-side]").forEach(b=>b.setAttribute("aria-selected", b.dataset.side===side));
+  A = ALL.filter(a => (a.side||GE.sideOf(a.c)) === side);
+  const T = TXT[side];
+  $("dTitle").innerHTML = T.title; $("dLede").textContent = T.lede; $("gLeg").textContent = T.gLeg;
+  $("cats").innerHTML = [["All","All"], ...S[side].cats].map(c=>`<button type="button" class="chip" aria-pressed="${c[0]===st.cat}" data-c="${GE.esc(c[0])}">${GE.esc(c[1])}</button>`).join("");
+  const genres = [...new Set(A.flatMap(a=>a.g))].sort((x,y)=>x.localeCompare(y));
+  $("genres").innerHTML = genres.map(g=>`<label class="ck"><input type="checkbox" value="${GE.esc(g)}"> ${GE.esc(g)}</label>`).join("") || `<span class="muted">Nothing to filter yet</span>`;
+  $("capBox").hidden = side !== "venue"; if(side !== "venue"){ st.cap = 0; $("cap").value = "0"; }
+  const maxP = Math.max(side==="venue"?800000:200000, ...A.map(a=>a.p||0)); maxR = Math.ceil(maxP/10000)*10000;
+  bud.max = maxR; bud.step = side==="venue" ? 10000 : 5000; st.max = maxR; bud.value = maxR; $("bOut").textContent = GE.fmt(maxR);
+  const u = new URL(location); u.searchParams.set("tab", side); if(st.cat==="All") u.searchParams.delete("cat"); else u.searchParams.set("cat", st.cat); history.replaceState(null, "", u);
+}
 let first = true, token = 0;
 async function render(){
-  const my = ++token;
+  const my = ++token, T = TXT[st.side];
+  const capOf = a => Math.max((a.d&&a.d.seated)||0, (a.d&&a.d.standing)||0);
   let list = A.filter(a => (st.cat==="All"||a.c===st.cat) && (!st.g.size || a.g.some(g=>st.g.has(g))) && (st.loc==="Anywhere"||a.l===st.loc)
     && (!st.ev || (a.ev||[]).includes(st.ev)) && a.p<=st.max && (st.rate ? a.r>=st.rate : true) && (!st.ver || a.verified)
+    && (!st.cap || capOf(a) >= st.cap)
     && (!st.saved || GE.saved.has(a.id)) && (a.n+" "+a.g.join(" ")).toLowerCase().includes(st.q.toLowerCase().trim()));
   if(st.day){
     const real = list.filter(a=>!a.sample);
@@ -172,15 +215,19 @@ async function render(){
   }
   const s = {rating:(x,y)=>(y.r-x.r)||(y.rv-x.rv), low:(x,y)=>x.p-y.p, high:(x,y)=>y.p-x.p, reviews:(x,y)=>y.rv-x.rv}[st.sort];
   list.sort((x,y)=> (x.sample-y.sample) || (y.verified-x.verified) || s(x,y));
-  $("count").textContent = `${list.length} ${GE.t(list.length===1?"artist":"artists")}`;
+  $("count").textContent = `${list.length} ${list.length===1?T.one:T.many}`;
   grid.innerHTML = list.length ? list.map(a=>GE.poster(a).replace('class="poster"','class="poster" data-paste')).join("")
-    : `<div class="empty">${st.saved?"Your shortlist is empty. Tap the heart on any artist to save them.":"No artists match those filters. Try a wider budget, another city or fewer genres."}</div>`;
+    : `<div class="empty">${st.saved?"Your shortlist is empty. Tap the heart on any listing to save it.":T.none}</div>`;
   if(!first && !GE.reduce) gsap.from("#grid .poster",{y:30,autoAlpha:0,rotation:()=>gsap.utils.random(-4,4),duration:.5,stagger:.05,ease:"back.out(1.6)",overwrite:true});
 }
-$("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#cats .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));st.cat=b.dataset.c;render()});
+$("sideTabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b||b.dataset.side===st.side)return;setSide(b.dataset.side);render()});
+$("sideTabs").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight"].includes(e.key))return;const tabs=[...document.querySelectorAll("#sideTabs [data-side]")];const i=tabs.findIndex(b=>b.dataset.side===st.side);const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];n.focus();n.click()});
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#cats .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));st.cat=b.dataset.c;
+  const u=new URL(location); if(st.cat==="All")u.searchParams.delete("cat"); else u.searchParams.set("cat",st.cat); history.replaceState(null,"",u); render()});
 $("genres").addEventListener("change",e=>{e.target.checked?st.g.add(e.target.value):st.g.delete(e.target.value);render()});
 $("loc").addEventListener("change",e=>{st.loc=e.target.value;render()});
 $("evt").addEventListener("change",e=>{st.ev=e.target.value;render()});
+$("cap").addEventListener("change",e=>{st.cap=+e.target.value;render()});
 $("onDate").addEventListener("change",e=>{st.day=e.target.value;render()});
 bud.addEventListener("input",e=>{st.max=+e.target.value;$("bOut").textContent=GE.fmt(st.max);render()});
 document.querySelectorAll("[name=rate]").forEach(r=>r.addEventListener("change",e=>{st.rate=+e.target.value;render()}));
@@ -190,14 +237,15 @@ $("q").addEventListener("input",e=>{st.q=e.target.value;render()});
 $("sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
 document.addEventListener("ge:saved",()=>{if(st.saved)render()});
 $("reset").addEventListener("click",()=>{
-  Object.assign(st,{cat:"All",loc:"Anywhere",ev:"",day:"",max:maxR,rate:0,ver:false,saved:false,q:""}); st.g.clear();
+  Object.assign(st,{cat:"All",loc:"Anywhere",ev:"",day:plan?plan.day:"",max:maxR,rate:0,ver:false,saved:false,q:"",cap:0}); st.g.clear();
   document.querySelectorAll("#cats .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.c==="All"));
   document.querySelectorAll("#genres input,#savedOnly,#verOnly").forEach(i=>i.checked=false);
-  $("loc").value="Anywhere"; $("evt").value=""; $("onDate").value=""; $("q").value=""; bud.value=maxR; $("bOut").textContent=GE.fmt(maxR);
+  $("loc").value="Anywhere"; $("evt").value=""; $("onDate").value=st.day; $("q").value=""; $("cap").value="0"; bud.value=maxR; $("bOut").textContent=GE.fmt(maxR);
   document.querySelector("[name=rate][value='0']").checked=true; render();
 });
 const ft=$("ftoggle"), fb=$("fbox");
 ft.addEventListener("click",()=>{const o=fb.classList.toggle("open");ft.setAttribute("aria-expanded",o);ft.textContent=GE.t(o?"Hide filters":"Show filters")});
+setSide(st.side, true);
 await render(); first=false;
 GE.motion();
 })();

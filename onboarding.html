@@ -71,38 +71,57 @@
   <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
 </div><header class="nav" id="nav">
   <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
-  <ul id="navlinks"><li><a href="discover.html">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <ul id="navlinks"><li><a href="discover.html">Discover</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
   <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
 </header>
 <div id="main" tabindex="-1"></div><main class="page">
   <section class="phero yellow" style="padding-bottom:50px">
     <div class="wrap">
-      <p class="crumb"><a href="dashboard-artist.html">Artist dashboard</a> / Profile</p>
+      <p class="crumb"><a href="dashboard-artist.html">My dashboard</a> / Profile</p>
       <h1 id="obTitle">Your artist profile</h1>
-      <p class="lede">This is what organizers see when they find you. Fill it in, switch it to public, and you can start getting booking requests.</p>
+      <p class="lede" id="obLede">This is what organizers see when they find you. Fill it in, switch it to public, and you can start getting booking requests.</p>
     </div>
   </section>
   <section class="section" style="padding-top:50px">
     <div class="wrap ob">
       <form id="obForm" novalidate>
         <fieldset><legend>The basics</legend>
-          <label class="field">Act name<input name="n" required maxlength="80" autocomplete="organization"></label>
+          <label class="field"><span id="nLbl">Act name</span><input name="n" required maxlength="80" autocomplete="organization"></label>
           <div class="two">
-            <label class="field">Category<select name="c"><option>Band</option><option>DJ</option><option>Vocalist</option><option>Instrumental</option></select></label>
+            <label class="field">Category<select name="c"></select></label>
             <label class="field">Based in<select name="l"><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Jaffna</option><option>Negombo</option><option>Kurunegala</option><option>Matara</option><option>Batticaloa</option><option>Anuradhapura</option><option>Trincomalee</option><option>Nuwara Eliya</option><option>Ratnapura</option></select></label>
           </div>
-          <label class="field">Genres<input name="g" maxlength="160" placeholder="e.g. Baila, Pop, Sinhala classics"><span class="hint">Separate genres with commas. The first three show on your card.</span></label>
-          <div><p style="font-weight:800;margin-bottom:8px">Events you play</p>
+          <label class="field"><span id="gLbl">Genres</span><input name="g" maxlength="160" placeholder="e.g. Baila, Pop, Sinhala classics"><span class="hint" id="gHint">Separate genres with commas. The first three show on your card.</span></label>
+          <div><p style="font-weight:800;margin-bottom:8px" id="evLbl">Events you play</p>
             <div class="checks" id="evChecks"></div></div>
         </fieldset>
         <fieldset><legend>Details and price</legend>
           <div class="three">
             <label class="field">Starting price (LKR)<input name="p" type="number" min="0" step="1000" required inputmode="numeric"></label>
-            <label class="field">Line-up<input name="size" maxlength="40" placeholder="e.g. 6-piece band"></label>
-            <label class="field">Years performing<input name="yrs" type="number" min="0" max="80" inputmode="numeric"></label>
+            <label class="field"><span id="sizeLbl">Line-up</span><input name="size" maxlength="40" placeholder="e.g. 6-piece band"></label>
+            <label class="field"><span id="yrsLbl">Years performing</span><input name="yrs" type="number" min="0" max="80" inputmode="numeric"></label>
           </div>
-          <label class="field">About your act<textarea name="bio" rows="5" maxlength="2000" required placeholder="What you play, what events you're best for, and what you bring (sound system, lighting, crew)."></textarea><span class="hint"><span id="bioCount">0</span>/2000</span></label>
+          <label class="field"><span id="bioLbl">About your act</span><textarea name="bio" rows="5" maxlength="2000" required placeholder="What you play, what events you're best for, and what you bring (sound system, lighting, crew)."></textarea><span class="hint"><span id="bioCount">0</span>/2000</span></label>
+        </fieldset>
+        <fieldset id="crewSet" hidden><legend>Equipment and coverage</legend>
+          <label class="field" id="equipBox">Equipment<textarea name="equip" rows="3" maxlength="800" placeholder="e.g. Line-array PA, digital mixer, moving-head lights, LED wall"></textarea></label>
+          <div class="two">
+            <label class="field" id="crowdBox">Biggest crowd you can cover<input name="crowd" type="number" min="0" step="50" inputmode="numeric" placeholder="e.g. 500"></label>
+            <label class="field" id="delivBox">Delivery time<input name="deliv" maxlength="80" placeholder="e.g. Photos in 2 weeks, film in 6"></label>
+          </div>
+        </fieldset>
+        <fieldset id="venueSet" hidden><legend>Space and rules</legend>
+          <div class="three">
+            <label class="field">Seated capacity<input name="seated" type="number" min="0" step="10" inputmode="numeric" placeholder="e.g. 250"></label>
+            <label class="field">Standing capacity<input name="standing" type="number" min="0" step="10" inputmode="numeric" placeholder="e.g. 400"></label>
+            <label class="field">Indoor or outdoor<select name="io"><option>Indoor</option><option>Outdoor</option><option>Indoor &amp; outdoor</option></select></label>
+          </div>
+          <label class="field">Sound limits or curfew<input name="limit" maxlength="80" placeholder="e.g. Music until 11 PM"></label>
+        </fieldset>
+        <fieldset id="pkgSet" hidden><legend>Packages</legend>
+          <p class="hint" style="font-size:.95rem;margin-bottom:10px">Up to three packages organizers can choose from. Leave a row empty to skip it.</p>
+          <div id="pkRows" style="display:grid;gap:10px"></div>
         </fieldset>
         <fieldset><legend>Photo and sample</legend>
           <div class="drop">
@@ -141,7 +160,7 @@
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div><img src="logo.webp" alt="GigEka" width="102" height="70"><p style="margin-top:14px;max-width:18em">Bringing every gig together. Artist discovery and booking for Sri Lanka's live scene.</p></div>
-    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover artists</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
+    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
     <div><h4>Perform</h4><ul><li><a href="for-artists.html">For artists</a></li><li><a href="login.html?role=artist#register">Create a profile</a></li><li><a href="dashboard-artist.html">Artist dashboard</a></li><li><a href="copyright.html">Copyright &amp; licensing</a></li></ul></div>
     <div><h4>GigEka</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="dashboard-organizer.html">Organizer dashboard</a></li></ul></div>
   </div>
@@ -158,22 +177,53 @@
 (async () => {
 const me = await GE.requireUser("artist");
 const $ = id => document.getElementById(id), f = $("obForm");
+/* the form adapts to the account type: artist, crew or venue */
+const side = GE.SIDES[me.role] ? me.role : "artist";
+const L = {
+  artist:{title:["Set up your artist profile","Edit your profile"], n:"Act name", g:"Genres or styles", gPh:"e.g. Baila, Pop, Sinhala classics", gHint:"Separate with commas. MCs: list the languages you host in. The first three show on your card.", ev:"Events you play", size:"Line-up", sizePh:"e.g. 6-piece band", yrs:"Years performing", bio:"About your act", bioPh:"What you play, what events you're best for, and what you bring (sound system, lighting, crew).", needG:"Add at least one genre or style before going public."},
+  crew:{title:["Set up your crew profile","Edit your crew profile"], n:"Business or team name", g:"Services", gPh:"e.g. PA system, Stage lighting, LED wall", gHint:"Separate with commas. The first three show on your card.", ev:"Events you work", size:"Team size", sizePh:"e.g. 4-person crew", yrs:"Years in business", bio:"About your crew", bioPh:"What you cover, the kind of events you're best at, and how you work on the day.", needG:"Add at least one service before going public."},
+  venue:{title:["Set up your venue","Edit your venue"], n:"Venue name", g:"Features", gPh:"e.g. Air-conditioned, Parking, In-house sound", gHint:"Separate with commas. The first three show on your card.", ev:"Events you host", size:"Capacity (short)", sizePh:"e.g. Up to 250 seated", yrs:"Years open", bio:"About your venue", bioPh:"The space, the location, what's included and what organizers should know.", needG:"Add at least one feature before going public."}
+}[side];
+f.c.innerHTML = GE.SIDES[side].cats.map(c=>`<option value="${GE.esc(c[0])}">${GE.esc(c[2])}</option>`).join("");
+$("nLbl").textContent = L.n; $("gLbl").textContent = L.g; f.g.placeholder = L.gPh; $("gHint").textContent = L.gHint; $("evLbl").textContent = L.ev;
+$("sizeLbl").textContent = L.size; f.size.placeholder = L.sizePh; $("yrsLbl").textContent = L.yrs; $("bioLbl").textContent = L.bio; f.bio.placeholder = L.bioPh;
+$("crewSet").hidden = side !== "crew"; $("venueSet").hidden = side !== "venue"; $("pkgSet").hidden = side === "artist";
+const PKN = side === "venue" ? 3 : 3;
+$("pkRows").innerHTML = Array.from({length:PKN},(_,i)=>`<div class="three"><label class="field">Package ${i+1}<input data-pk="${i}" data-f="0" maxlength="40" placeholder="${side==="venue"?["Half day","Full day","Evening"][i]:["Basic","Standard","Full show"][i]}"></label>
+  <label class="field">What's included<input data-pk="${i}" data-f="1" maxlength="90"></label><label class="field">Price (LKR)<input data-pk="${i}" data-f="2" type="number" min="0" step="1000" inputmode="numeric"></label></div>`).join("");
+const crewKind = () => f.c.value === "Photo & video" ? "photo" : "sound";
+const crewFields = () => { $("equipBox").hidden = side!=="crew" || crewKind()==="photo"; $("crowdBox").hidden = side!=="crew" || crewKind()==="photo"; $("delivBox").hidden = side!=="crew" || crewKind()!=="photo"; };
+f.c.addEventListener("change", crewFields);
 const EV = ["Wedding","Corporate","Party","Festival","Cultural","Concert"];
 $("evChecks").innerHTML = EV.map(e=>`<label><input type="checkbox" value="${e}"> ${GE.t(e)}</label>`).join("");
 let cur = await GEDB.myArtist(), photo = cur?.photo || "", blockedSet = await GEDB.myBlocked();
 if(!GEDB.live) $("clipUp").hidden = true; else $("clipUp").hidden = false;
 const fill = a => {
-  f.n.value = a?.n || me.name; f.c.value = a?.c || "Band"; f.l.value = a?.l || me.city || "Colombo";
+  f.n.value = a?.n || me.name; f.c.value = a?.c && GE.sideOf(a.c)===side ? a.c : GE.SIDES[side].cats[0][0]; f.l.value = a?.l || me.city || "Colombo";
+  const d = a?.d || {};
+  f.equip.value = d.equip || ""; f.crowd.value = d.crowd || ""; f.deliv.value = d.deliv || "";
+  f.seated.value = d.seated || ""; f.standing.value = d.standing || ""; f.io.value = d.io || "Indoor"; f.limit.value = d.limit || "";
+  document.querySelectorAll("[data-pk]").forEach(i => { const p = (d.pk||[])[+i.dataset.pk]; i.value = p ? (p[+i.dataset.f] ?? "") : ""; });
+  crewFields();
   f.g.value = (a?.g||[]).join(", "); f.p.value = a?.p || ""; f.size.value = a?.size || ""; f.yrs.value = a?.yrs || "";
   f.bio.value = a?.bio || ""; f.clip.value = a?.clip || "";
   document.querySelectorAll("#evChecks input").forEach(i=>i.checked=(a?.ev||[]).includes(i.value));
   $("pub").checked = !!a?.published; $("bioCount").textContent = f.bio.value.length;
-  $("obTitle").textContent = a ? "Edit your profile" : "Set up your artist profile";
+  $("obTitle").textContent = L.title[a ? 1 : 0];
 };
 fill(cur);
 const read = () => ({ n:f.n.value.trim(), c:f.c.value, l:f.l.value, g:f.g.value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),
   ev:[...document.querySelectorAll("#evChecks input:checked")].map(i=>i.value), p:+f.p.value||0, size:f.size.value.trim(), yrs:+f.yrs.value||0,
-  bio:f.bio.value.trim(), clip:f.clip.value.trim(), photo, published:$("pub").checked, bg:cur?.bg, s:cur?.s });
+  bio:f.bio.value.trim(), clip:f.clip.value.trim(), photo, published:$("pub").checked, bg:cur?.bg, s:cur?.s, side, d:readDetails() });
+function readDetails(){
+  const d = {};
+  if(side === "crew"){ if(crewKind()==="photo") d.deliv = f.deliv.value.trim(); else { d.equip = f.equip.value.trim(); d.crowd = +f.crowd.value||0; } }
+  if(side === "venue"){ d.seated = +f.seated.value||0; d.standing = +f.standing.value||0; d.io = f.io.value; d.limit = f.limit.value.trim(); }
+  if(side !== "artist"){
+    d.pk = Array.from({length:PKN},(_,i)=>{ const v = k => document.querySelector(`[data-pk="${i}"][data-f="${k}"]`).value.trim(); return [v(0), v(1), +v(2)||0]; }).filter(p=>p[0] && p[2]);
+  }
+  return d;
+}
 function preview(){
   const a = { ...read(), id:cur?.id||"preview", r:cur?.r||0, rv:cur?.rv||0, verified:cur?.verified, bg:cur?.bg||"#FECD04", s:cur?.s||"#E0362C" };
   if(!a.n) a.n = "Your act name";
@@ -224,10 +274,11 @@ function pubState(){
 $("pub").addEventListener("change", pubState);
 $("saveBtn").addEventListener("click", async () => {
   const a = read();
-  const need = [["n",!a.n,"Add your act name."],["p",!a.p,"Add a starting price so organizers know your range."],["bio",a.bio.length<30,"Write at least a couple of sentences about your act."]].find(x=>x[1]);
+  const need = [["n",!a.n,`Add your ${L.n.toLowerCase()}.`],["p",!a.p,"Add a starting price so organizers know your range."],["bio",a.bio.length<30,"Write at least a couple of sentences about yourself."]].find(x=>x[1]);
   if(need){ f[need[0]].setAttribute("aria-invalid","true"); f[need[0]].focus(); say(need[2], true); return; }
   if(a.clip && !/^https:\/\//.test(a.clip)){ f.clip.setAttribute("aria-invalid","true"); f.clip.focus(); say("Sample links need to start with https://", true); return; }
-  if(a.published && !a.g.length){ f.g.setAttribute("aria-invalid","true"); f.g.focus(); say("Add at least one genre before going public.", true); return; }
+  if(a.published && !a.g.length){ f.g.setAttribute("aria-invalid","true"); f.g.focus(); say(L.needG, true); return; }
+  if(side === "venue" && a.published && !(a.d.seated || a.d.standing)){ f.seated.setAttribute("aria-invalid","true"); f.seated.focus(); say("Add your capacity so organizers know if you fit their guest list.", true); return; }
   const btn = $("saveBtn"); btn.disabled = true; say("Saving…");
   try{
     cur = await GEDB.saveMyArtist(a);
