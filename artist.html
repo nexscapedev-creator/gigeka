@@ -101,7 +101,7 @@
   <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
 </div><header class="nav" id="nav">
   <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
-  <ul id="navlinks"><li><a href="discover.html" aria-current="page">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <ul id="navlinks"><li><a href="discover.html" aria-current="page">Discover</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
   <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
 </header>
@@ -109,7 +109,7 @@
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div><img src="logo.webp" alt="GigEka" width="102" height="70"><p style="margin-top:14px;max-width:18em">Bringing every gig together. Artist discovery and booking for Sri Lanka's live scene.</p></div>
-    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover artists</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
+    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
     <div><h4>Perform</h4><ul><li><a href="for-artists.html">For artists</a></li><li><a href="login.html?role=artist#register">Create a profile</a></li><li><a href="dashboard-artist.html">Artist dashboard</a></li><li><a href="copyright.html">Copyright &amp; licensing</a></li></ul></div>
     <div><h4>GigEka</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="dashboard-organizer.html">Organizer dashboard</a></li></ul></div>
   </div>
@@ -130,11 +130,17 @@ const sampleReviews = [
   ["Kasun, corporate events","Clear package, clear invoice, no surprises on the night. We've booked again for next year."],
   ["Priya, festival booker","Great energy and easy to coordinate with. They shared their tech rider the day we confirmed."]
 ];
-const pkgs = a => [
+const SW = {
+  artist:{book:"Book this act", req:"Request booking", lineup:"Line-up", exp:"Experience", plays:"Plays at", who:"artist", pkgs:null},
+  crew:{book:"Book this crew", req:"Request booking", lineup:"Team", exp:"In business", plays:"Works at", who:"crew", pkgs:null},
+  venue:{book:"Enquire about this venue", req:"Send enquiry", lineup:"Capacity", exp:"Open for", plays:"Hosts", who:"venue", pkgs:null}
+};
+const pkgs = a => (a.d && a.d.pk && a.d.pk.length) ? a.d.pk : (a.side === "venue" ? [["Half day","Up to 5 hours", a.p],["Full day","Morning to night", Math.round(a.p*1.6/10000)*10000]] : a.side === "crew" ? [
+  ["Basic","Small events", a.p],["Standard","Mid-size events", Math.round(a.p*1.6/5000)*5000],["Full show","Big events", Math.round(a.p*2.6/5000)*5000]] : [
   ["Short set","About 45 minutes", a.p],
   ["Full show","Two sets with a break", Math.round(a.p*1.6/5000)*5000],
   ["All night","Up to 4 hours", Math.round(a.p*2.4/5000)*5000]
-];
+]);
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function seeded(id){ let h=0; for(const ch of id) h=(h*31+ch.charCodeAt(0))>>>0; return ()=> (h=(h*1103515245+12345)>>>0)/4294967296; }
 const now = new Date(); let calM = now.getMonth(), calY = now.getFullYear(), pickDate = null, busy = new Set();
@@ -165,9 +171,10 @@ async function page(){
   await GEDB.ready;
   const id = decodeURIComponent(location.hash.slice(1));
   const a = id ? await GEDB.getArtist(id) : null;
-  if(!a){ root.innerHTML = `<div class="notfound wrap"><h1>Artist not found</h1><p class="lede" style="margin:20px auto">That profile doesn't exist or isn't public yet. Browse everyone on GigEka instead.</p><a class="btn" href="discover.html">Discover artists</a></div>`; return; }
+  if(!a){ root.innerHTML = `<div class="notfound wrap"><h1>Profile not found</h1><p class="lede" style="margin:20px auto">That profile doesn't exist or isn't public yet. Browse everyone on GigEka instead.</p><a class="btn" href="discover.html">Discover</a></div>`; return; }
+  const side = a.side || GE.sideOf(a.c), W = a.c === "Presenter" ? {...SW.artist, book:"Book this host", lineup:"Hosting", plays:"Hosts"} : SW[side], D = a.d || {}, cap = Math.max(D.seated||0, D.standing||0);
   document.title = `${a.n} – GigEka`;
-  const desc = document.querySelector('meta[name=description]'); if(desc) desc.content = `${a.n}: ${a.c} from ${a.l}. ${a.bio.slice(0,120)}`;
+  const desc = document.querySelector('meta[name=description]'); if(desc) desc.content = `${a.n}: ${GE.catLabel(a.c)} in ${a.l}. ${a.bio.slice(0,120)}`;
   [busy] = await Promise.all([GEDB.blocked(a)]);
   const revs = await GEDB.reviews(a);
   const dark = ["#000","#1A1A1A","#E0362C"].includes(a.bg);
@@ -182,18 +189,18 @@ async function page(){
     : (revs && revs.length ? revs.map(r=>`<article class="review" data-paste><div class="top"><b>${E(r.author_name)}</b><span class="stars"><i aria-hidden="true">${"★".repeat(r.rating)}</i><span class="sr">${r.rating} out of 5</span></span></div>${r.body?`<p>${E(r.body)}</p>`:""}<small class="muted">${GE.dparts(r.created_at.slice(0,10)).m} ${GE.dparts(r.created_at.slice(0,10)).y}</small></article>`).join("")
        : `<p class="muted">No reviews yet. Reviews come only from organizers who booked through GigEka.</p>`);
   root.innerHTML = `
-  <section class="ahero" style="background:${E(a.bg)};color:${dark?"#E9E8E4":"#000"}">
+  <section class="ahero" style="background:${E(a.bg)};color:${dark?"#E9E8E4":"#000"};--hs:${dark?"#000":E(a.bg)}">
     <div class="art" aria-hidden="true">${GE.art(a,true)}</div>
     <div class="wrap">
-      <p class="crumb"><a href="discover.html">${T("Discover artists")}</a> / ${E(T(a.c+"s"))}</p>
+      <p class="crumb"><a href="discover.html?tab=${side}">${T("Discover")} ${E(GE.SIDES[side].label.toLowerCase())}</a> / <a href="discover.html?cat=${encodeURIComponent(a.c)}">${E(GE.catLabel(a.c,true))}</a></p>
       <h1>${E(a.n).split(" ").map(w=>`<span class="w">${w}</span>`).join(" ")}</h1>
-      <div class="tags"><span class="pill">${E(T(a.c))}</span><span class="pill">${E(a.l)}</span>${a.g.map(g=>`<span class="pill">${E(g)}</span>`).join("")}${a.verified?`<span class="vbadge">✓ ${T("Verified")}</span>`:""}${a.sample?`<span class="pill" style="background:var(--ink);color:var(--paper)">${T("Sample")} profile</span>`:""}</div>
+      <div class="tags"><span class="pill">${E(GE.catLabel(a.c))}</span><span class="pill">${E(a.l)}</span>${a.g.map(g=>`<span class="pill">${E(g)}</span>`).join("")}${a.verified?`<span class="vbadge">✓ ${T("Verified")}</span>`:""}${a.sample?`<span class="pill" style="background:var(--ink);color:var(--paper)">${T("Sample")} profile</span>`:""}</div>
       <ul class="hero-facts">
         <li>${T("From")}<b>${GE.fmt(a.p)}</b></li>
         <li>${T("Rating")}<b>${a.rv ? a.r.toFixed(1)+" ★" : T("New")}</b></li>
-        ${a.yrs?`<li>${T("Experience")}<b>${E(a.yrs)} yrs</b></li>`:""}
-        ${a.size?`<li>${T("Line-up")}<b>${E(a.size)}</b></li>`:""}
-        <li><a class="btn" href="#book">${T("Book this act")}</a></li>
+        ${side==="venue" && cap ? `<li>${T("Capacity")}<b>${E(cap)} ${T("guests")}</b></li>` : (a.yrs?`<li>${T(W.exp)}<b>${E(a.yrs)} yrs</b></li>`:"")}
+        ${side!=="venue" && a.size?`<li>${T(W.lineup)}<b>${E(a.size)}</b></li>`:""}
+        <li><a class="btn" href="#book">${T(side==="venue"?"Enquire":W.book)}</a></li>
       </ul>
       ${own?`<p style="margin-top:16px"><a class="btn sm ghost" href="onboarding.html">${T("Edit profile")}</a></p>`:""}
     </div>
@@ -207,12 +214,26 @@ async function page(){
           <div class="facts">
             <div><span>Rating</span><b>${a.rv ? a.r.toFixed(1)+" ★" : "New"}</b></div>
             <div><span>${T("Reviews")}</span><b>${a.rv}</b></div>
-            <div><span>Experience</span><b>${a.yrs ? a.yrs+" yrs" : "–"}</b></div>
-            <div><span>Line-up</span><b style="font-size:1.05rem;line-height:1.2;margin-top:4px">${E(a.size||"–")}</b></div>
+            ${side==="venue"
+              ? `<div><span>Seated</span><b>${D.seated||"–"}</b></div><div><span>Standing</span><b>${D.standing||"–"}</b></div>`
+              : `<div><span>${W.exp}</span><b>${a.yrs ? a.yrs+" yrs" : "–"}</b></div>
+            <div><span>${W.lineup}</span><b style="font-size:1.05rem;line-height:1.2;margin-top:4px">${E(a.size||"–")}</b></div>`}
           </div>
-          ${a.ev && a.ev.length ? `<p style="margin-top:14px"><b>Plays at:</b> ${a.ev.map(x=>E(T(x))).join(", ")}</p>` : ""}
+          ${a.ev && a.ev.length ? `<p style="margin-top:14px"><b>${W.plays}:</b> ${a.ev.map(x=>E(T(x))).join(", ")}</p>` : ""}
         </div>
-        ${a.sample ? `<div class="block">
+        ${side==="crew" && (D.equip || D.crowd || D.deliv || a.g.length) ? `<div class="block"><h2>${a.c==="Photo & video"?"What they cover":"Equipment"}</h2>
+          ${a.g.length?`<div class="tags" style="margin-bottom:14px">${a.g.map(g=>`<span class="pill">${E(g)}</span>`).join("")}</div>`:""}
+          ${D.equip?`<p class="lede" style="white-space:pre-line">${E(D.equip)}</p>`:""}
+          <div class="facts" style="margin-top:14px">${D.crowd?`<div><span>Covers up to</span><b>${E(D.crowd)} guests</b></div>`:""}${D.deliv?`<div><span>Delivery</span><b style="font-size:1.05rem;line-height:1.2;margin-top:4px">${E(D.deliv)}</b></div>`:""}</div></div>` : ""}
+        ${side==="venue" ? `<div class="block"><h2>The space</h2>
+          <div class="facts"><div><span>Setting</span><b style="font-size:1.05rem;line-height:1.2;margin-top:4px">${E(D.io||"–")}</b></div><div><span>Sound limits</span><b style="font-size:1.05rem;line-height:1.2;margin-top:4px">${E(D.limit||"Ask the venue")}</b></div></div>
+          ${a.g.length?`<div class="tags" style="margin-top:14px">${a.g.map(g=>`<span class="pill">${E(g)}</span>`).join("")}</div>`:""}</div>` : ""}
+        ${a.sample && side!=="artist" ? `<div class="block"><h2>${T("Portfolio")}</h2>
+          <div class="gallery" data-anim="gallery">
+            ${(side==="venue"?[["The main hall","" ],["Stage and dance floor",""],["Entrance",""],["Evening lighting",""],["Walkthrough","vid"]]:[["Recent event",""],["Behind the scenes","vid"],["Setup",""],["On the night",""],["Highlights","vid"]]).map((g,i)=>`
+              <div class="g ${g[1]}" style="background:${[a.bg,a.s,"#DCDAD4","#000",a.s][i]}"><div class="halftone"></div><span class="tag">${g[0]}</span></div>`).join("")}
+          </div><p class="muted" style="margin-top:12px;font-size:.9rem">On real profiles, ${W.who === "venue" ? "venues" : "crews"} show their own photos and video here.</p></div>`
+        : a.sample ? `<div class="block">
           <h2>${T("Portfolio")}</h2>
           <div class="gallery" data-anim="gallery">
             ${[["Live at a beach wedding","vid"],["Stage photo",""],["Crowd shot",""],["Behind the scenes",""],["Festival set","vid"]].map((g,i)=>`
@@ -233,21 +254,21 @@ async function page(){
           <p class="muted" style="margin-top:12px;font-size:.9rem">Only organizers who completed a booking can leave a review.</p>
         </div>
       </div>
-      <aside class="book" id="book" aria-label="${T("Book this act")}: ${E(a.n)}">
-        <header><b>${T("Book this act")}</b><button class="save" style="position:static" aria-pressed="${on}" data-save="${E(a.id)}" data-name="${E(a.n)}" aria-label="${on?T("Remove"):T("Save")} ${E(a.n)}">${on?"♥":"♡"}</button></header>
+      <aside class="book" id="book" aria-label="${T(W.book)}: ${E(a.n)}">
+        <header><b>${T(W.book)}</b><button class="save" style="position:static" aria-pressed="${on}" data-save="${E(a.id)}" data-name="${E(a.n)}" aria-label="${on?T("Remove"):T("Save")} ${E(a.n)}">${on?"♥":"♡"}</button></header>
         <div class="pad">
           <fieldset style="border:0;display:grid;gap:10px"><legend style="font-weight:800;margin-bottom:8px">${T("Choose a package")}</legend>
             ${pkgs(a).map((p,i)=>`<label class="pkg"><input type="radio" name="pkg" value="${p[0]}" ${i===1?"checked":""}><span><b>${p[0]}</b><small>${p[1]}</small></span><strong>${GE.fmt(p[2])}</strong></label>`).join("")}
           </fieldset>
           <div class="cal" id="cal">${cal(a)}</div>
-          <button class="btn" id="reqBtn">${T("Request booking")}</button>
-          <p class="muted" style="font-size:.85rem">Prices are a guide. The artist confirms the final amount when they accept. Payment is arranged directly with the artist for now.</p>
+          <button class="btn" id="reqBtn">${T(W.req)}</button>
+          <p class="muted" style="font-size:.85rem">Prices are a guide. The ${W.who} confirms the final amount when they accept. Payment is arranged directly with them for now.</p>
         </div>
       </aside>
     </div>
   </section>
   ${similar.length?`<section class="section" style="background:var(--paper-2);border-top:3px solid var(--line)">
-    <div class="wrap"><h2 style="margin-bottom:30px">More ${E(T(a.c+"s")).toLowerCase()}</h2>
+    <div class="wrap"><h2 style="margin-bottom:30px">More ${E(GE.catLabel(a.c,true)).toLowerCase()}</h2>
       <div class="posters">${similar.map(s=>GE.poster(s).replace('class="poster"','class="poster" data-paste')).join("")}</div></div>
   </section>`:""}`;
   root.querySelector("#cal").addEventListener("click",e=>{
