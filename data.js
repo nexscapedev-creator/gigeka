@@ -7,6 +7,10 @@
   const sb = live ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey) : null;
   const today = () => new Date().toISOString().slice(0,10);
   const slugify = s => (s||"artist").toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g,"").trim().replace(/[\s_]+/g,"-").replace(/-+/g,"-").slice(0,48) || "artist";
+  /* which side of the gig a category belongs to: artist, crew or venue */
+  const CREW = ["Sound & lights","Photo & video"], VENUE = ["Hotel","Club & bar","Hall","Outdoor"];
+  const sideOf = c => CREW.includes(c) ? "crew" : VENUE.includes(c) ? "venue" : "artist";
+  const lister = r => r === "artist" || r === "crew" || r === "venue";
   const palette = [["#FECD04","#E0362C"],["#E0362C","#FECD04"],["#000","#FECD04"],["#DCDAD4","#E0362C"],["#FECD04","#000"],["#1A1A1A","#E0362C"]];
 
   /* ---------- shared shape: what the pages use ---------- */
@@ -20,18 +24,20 @@
       photo: row.photo_url || "", clip: row.clip_url || "",
       bg: row.bg || "#FECD04", s: row.accent || "#E0362C",
       r: st ? st.r : 0, rv: st ? st.n : 0,
-      verified: !!row.verified, published: !!row.published, sample: false
+      verified: !!row.verified, published: !!row.published, sample: false,
+      side: row.side || sideOf(row.category), d: row.details || {}
     };
   }
   function denorm(a){
     return { name:a.n, category:a.c, city:a.l, price:+a.p||0, genres:a.g||[], event_types:a.ev||[], years:+a.yrs||0,
-      size:a.size||"", bio:a.bio||"", photo_url:a.photo||"", clip_url:a.clip||"", bg:a.bg, accent:a.s, published:!!a.published };
+      size:a.size||"", bio:a.bio||"", photo_url:a.photo||"", clip_url:a.clip||"", bg:a.bg, accent:a.s, published:!!a.published,
+      side: a.side || sideOf(a.c), details: a.d || {} };
   }
-  const samples = () => (C.showSamples === false ? [] : (window.GE_SAMPLES || []).map(a => ({...a, sample:true, published:true})));
+  const samples = () => (C.showSamples === false ? [] : (window.GE_SAMPLES || []).map(a => ({d:{}, ...a, side: a.side || sideOf(a.c), sample:true, published:true})));
 
   /* ---------- demo store ---------- */
   const KEY = "ge-db";
-  const load = () => { try { return Object.assign({users:[],artists:[],blocked:[],bookings:[],reviews:[]}, JSON.parse(localStorage.getItem(KEY)||"{}")); } catch(_) { return {users:[],artists:[],blocked:[],bookings:[],reviews:[]}; } };
+  const load = () => { try { return Object.assign({users:[],artists:[],blocked:[],bookings:[],reviews:[],events:[]}, JSON.parse(localStorage.getItem(KEY)||"{}")); } catch(_) { return {users:[],artists:[],blocked:[],bookings:[],reviews:[],events:[]}; } };
   const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(_) { throw new Error("This browser blocked saving data. Turn off private browsing and try again."); } };
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2));
   async function hash(s){ try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("gigeka:"+s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); } catch(_) { return btoa(unescape(encodeURIComponent(s))); } }
@@ -138,7 +144,8 @@
   }
   async function saveMyArtist(a){
     if(!me) throw err("Log in first.");
-    if(me.role !== "artist") throw err("Only artist accounts can have a public profile.");
+    if(!lister(me.role)) throw err("Only artist, crew and venue accounts can have a public profile.");
+    if(sideOf(a.c) !== me.role) throw err("Pick a category that matches your account type.");
     const cur = await myArtist();
     const row = denorm(a);
     if(!cur){ const [bg, accent] = palette[Math.floor(Math.random()*palette.length)]; row.bg ||= bg; row.accent ||= accent; }
@@ -211,11 +218,12 @@
   /* ---------- bookings ---------- */
   async function requestBooking(a, f){
     if(!me) throw err("Log in or create a free organizer account to send a request.");
-    if(me.role === "artist") throw err("You're logged in as an artist. Use an organizer account to book acts.");
-    if(a.sample) throw err("This is a sample profile, so it can't take bookings. Browse real artists on Discover.");
+    if(lister(me.role)) throw err("You're logged in with a listing account. Use an organizer account to send booking requests.");
+    if(a.sample && live) throw err("This is a sample profile, so it can't take bookings. Browse real listings on Discover.");
     if(f.day < today()) throw err("Pick a date from today onwards.");
-    const busy = await blocked(a); if(busy.has(f.day)) throw err("The artist isn't available that day. Pick another date.");
-    const row = { artist_id:a.uid, artist_name:a.n, artist_slug:a.id, organizer_name:me.name, event_name:f.event_name, day:f.day, city:f.city, venue:f.venue||"", duration:f.duration, package:f.package||"", note:f.note||"", status:"requested" };
+    const busy = await blocked(a); if(busy.has(f.day)) throw err(`${a.n} isn't available that day. Pick another date.`);
+    const row = { artist_id:a.uid || ("sample:"+a.id), artist_name:a.n, artist_slug:a.id, artist_cat:a.c, organizer_name:me.name, event_name:f.event_name, day:f.day, city:f.city, venue:f.venue||"", duration:f.duration||"", package:f.package||"", note:f.note||"", status:"requested",
+      event_id:f.event_id||null, slot_id:f.slot_id||null };
     if(live){ const { error } = await sb.from("bookings").insert(row); if(error) throw err(error.message); }
     else { const d = load(); d.bookings.push({ ...row, id:uuid(), organizer_id:me.id, created_at:new Date().toISOString() }); save(d); }
     return true;
@@ -224,20 +232,20 @@
     if(!me) return [];
     if(live){
       let q = sb.from("bookings").select("*, reviews(id)").order("day");
-      if(me.role === "artist"){ const a = await myArtist(); if(!a) return []; q = q.eq("artist_id", a.uid); }
+      if(lister(me.role)){ const a = await myArtist(); if(!a) return []; q = q.eq("artist_id", a.uid); }
       else q = q.eq("organizer_id", me.id);
       const { data, error } = await q; if(error) throw err(error.message);
       return (data||[]).map(b => ({ ...b, reviewed: !!(b.reviews && b.reviews.length) }));
     }
     const d = load(); let list;
-    if(me.role === "artist"){ const a = d.artists.find(x => x.user_id === me.id); list = a ? d.bookings.filter(b => b.artist_id === a.id) : []; }
+    if(lister(me.role)){ const a = d.artists.find(x => x.user_id === me.id); list = a ? d.bookings.filter(b => b.artist_id === a.id) : []; }
     else list = d.bookings.filter(b => b.organizer_id === me.id);
     return list.map(b => ({ ...b, reviewed: d.reviews.some(r => r.booking_id === b.id) })).sort((x,y) => x.day.localeCompare(y.day));
   }
   const allowed = { artist:{ requested:["accepted","declined"], accepted:["completed","cancelled"] }, organizer:{ requested:["cancelled"], accepted:["cancelled"] } };
   async function setBookingStatus(id, status){
     if(!me) throw err("Log in first.");
-    const side = me.role === "artist" ? "artist" : "organizer";
+    const side = lister(me.role) ? "artist" : "organizer";
     if(live){
       const { data:b } = await sb.from("bookings").select("status").eq("id", id).single();
       if(!(allowed[side][b?.status]||[]).includes(status)) throw err("That change isn't possible for this booking.");
@@ -266,6 +274,36 @@
     return true;
   }
 
+  /* ---------- organiser events (event builder) ----------
+     An event has slots (venue, band, DJ, sound & lights, MC, photo & video...).
+     Each booking request can point at an event + slot, so the event shows what's confirmed. */
+  const evRow = e => ({ name:(e.name||"").slice(0,120), day:e.day, city:(e.city||"").slice(0,60), type:e.type||"", guests:+e.guests||0, venue:(e.venue||"").slice(0,120), slots:e.slots||[] });
+  async function myEvents(){
+    if(!me) return [];
+    if(live){ const { data, error } = await sb.from("gig_events").select("*").eq("organizer_id", me.id).order("day"); if(error){ console.warn(error); return []; } return data||[]; }
+    return load().events.filter(e => e.organizer_id === me.id).sort((x,y) => x.day.localeCompare(y.day));
+  }
+  async function getEvent(id){ return (await myEvents()).find(e => e.id === id) || null; }
+  async function saveEvent(e){
+    if(!me) throw err("Log in first.");
+    if(lister(me.role)) throw err("Events are planned from organizer accounts.");
+    if(!e.name || !e.name.trim()) throw err("Give your event a name.");
+    if(!e.day) throw err("Pick the event date.");
+    const row = evRow(e);
+    if(live){
+      const q = e.id ? sb.from("gig_events").update(row).eq("id", e.id).select().single() : sb.from("gig_events").insert({ ...row, organizer_id:me.id }).select().single();
+      const { data, error } = await q; if(error) throw err(error.message); return data;
+    }
+    const d = load(); let ev = e.id && d.events.find(x => x.id === e.id && x.organizer_id === me.id);
+    if(ev) Object.assign(ev, row); else { ev = { ...row, id:uuid(), organizer_id:me.id, created_at:new Date().toISOString() }; d.events.push(ev); }
+    save(d); return ev;
+  }
+  async function deleteEvent(id){
+    if(!me) throw err("Log in first.");
+    if(live){ const { error } = await sb.from("gig_events").delete().eq("id", id); if(error) throw err(error.message); return true; }
+    const d = load(); d.events = d.events.filter(e => !(e.id === id && e.organizer_id === me.id)); save(d); return true;
+  }
+
   /* ---------- contact messages ---------- */
   async function sendMessage(m){
     const row = { name:m.name.slice(0,100), email:m.email.slice(0,200), topic:(m.topic||"").slice(0,80), body:m.body.slice(0,3000) };
@@ -280,6 +318,7 @@
 
   window.GEDB = { mode: live ? "live" : "demo", live, ready, today, user: () => me, refreshMe,
     onRecovery, signUp, signIn, signOut, resetPassword, updatePassword, updateProfile,
-    listArtists, getArtist, myArtist, saveMyArtist, upload,
+    listArtists, getArtist, myArtist, saveMyArtist, upload, sideOf, lister,
+    myEvents, getEvent, saveEvent, deleteEvent,
     blocked, setBlocked, myBlocked, requestBooking, myBookings, setBookingStatus, reviews, addReview, sendMessage };
 })();

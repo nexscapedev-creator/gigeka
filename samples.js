@@ -1,4 +1,5 @@
-/* sample artists shown until real artists join (config.showSamples) */
+/* sample listings shown until real artists, crew and venues join (config.showSamples).
+   side is worked out from the category: artist, crew or venue. d holds side-specific details. */
 window.GE_SAMPLES = [
     {id:"ruwan-monsoons",ev:["Wedding","Corporate","Party"],n:"Ruwan & The Monsoons",c:"Band",l:"Colombo",p:180000,r:4.9,rv:38,g:["Baila","Pop"],bg:"#FECD04",s:"#E0362C",yrs:12,size:"6-piece band",
      bio:"A six-piece band that has kept Colombo dance floors full for over a decade, moving from golden-era baila to current Sinhala pop in one set."},
@@ -12,7 +13,7 @@ window.GE_SAMPLES = [
      bio:"Loud, original Tamil indie rock with a few well-chosen covers. Best for festivals and campus nights."},
     {id:"tharindu-beats",ev:["Party","Festival"],n:"Tharindu Beats",c:"DJ",l:"Negombo",p:40000,r:4.5,rv:44,g:["Hip hop","Baila remix"],bg:"#000",s:"#E0362C",yrs:4,size:"Solo DJ",
      bio:"Hip hop and baila remixes for beach parties and private events along the west coast."},
-    {id:"hela-drums",ev:["Wedding","Cultural","Festival","Corporate"],n:"Hela Drums Ensemble",c:"Instrumental",l:"Kandy",p:75000,r:5.0,rv:26,g:["Traditional"],bg:"#E0362C",s:"#000",yrs:15,size:"8 drummers",
+    {id:"hela-drums",ev:["Wedding","Cultural","Festival","Corporate"],n:"Hela Drums Ensemble",c:"Cultural",l:"Kandy",p:75000,r:5.0,rv:26,g:["Traditional"],bg:"#E0362C",s:"#000",yrs:15,size:"8 drummers",
      bio:"Traditional Kandyan drumming for entrances, perahera-style processions and openings that need a big moment."},
     {id:"amaya-acoustic",ev:["Wedding","Party"],n:"Amaya Acoustic",c:"Vocalist",l:"Colombo",p:55000,r:4.7,rv:33,g:["Acoustic","Weddings"],bg:"#DCDAD4",s:"#FECD04",yrs:5,size:"Duo",
      bio:"Voice-and-guitar duo playing gentle English and Sinhala covers for ceremonies, cafés and sundowners."},
@@ -23,5 +24,50 @@ window.GE_SAMPLES = [
     {id:"malith-sitar",ev:["Corporate","Cultural","Concert"],n:"Malith on Sitar",c:"Instrumental",l:"Colombo",p:35000,r:4.9,rv:14,g:["Classical","Fusion"],bg:"#DCDAD4",s:"#000",yrs:10,size:"Solo + tabla",
      bio:"North Indian classical and fusion pieces for intimate dinners, galleries and yoga retreats."},
     {id:"jaffna-voices",ev:["Cultural","Concert","Wedding"],n:"Jaffna Voices Choir",c:"Vocalist",l:"Jaffna",p:65000,r:4.7,rv:12,g:["Choir","Carnatic"],bg:"#E0362C",s:"#FECD04",yrs:11,size:"16 voices",
-     bio:"A sixteen-voice choir singing Carnatic pieces and hymns for ceremonies, festivals and concerts."}
+     bio:"A sixteen-voice choir singing Carnatic pieces and hymns for ceremonies, festivals and concerts."},
+    /* more artists */
+    {id:"rhythm-republic",ev:["Wedding","Party","Corporate","Festival"],n:"Rhythm Republic Crew",c:"Dance",l:"Colombo",p:50000,r:4.8,rv:24,g:["Hip hop","Bollywood"],bg:"#E0362C",s:"#000",yrs:6,size:"8 dancers",
+     bio:"An eight-dancer crew for wedding entrances, surprise flash mobs and stage shows. Custom routines with two weeks' notice."},
+    {id:"senuri-dance",ev:["Wedding","Cultural","Concert"],n:"Senuri Dance Studio",c:"Dance",l:"Kandy",p:40000,r:4.7,rv:15,g:["Kandyan fusion","Contemporary"],bg:"#DCDAD4",s:"#E0362C",yrs:9,size:"4 to 10 dancers",
+     bio:"Contemporary and Kandyan-fusion pieces that bring a story to receptions, launches and school events."},
+    {id:"udarata-dancers",ev:["Wedding","Cultural","Corporate"],n:"Udarata Kandyan Dancers",c:"Cultural",l:"Kandy",p:70000,r:4.9,rv:31,g:["Kandyan dance","Ves dance"],bg:"#FECD04",s:"#E0362C",yrs:18,size:"10 dancers + drummers",
+     bio:"Full Kandyan dance troupe in traditional ves costume, for wedding welcomes, hotel shows and grand openings."},
+    {id:"mc-dilan",ev:["Wedding","Corporate","Party"],n:"MC Dilan",c:"Presenter",l:"Colombo",p:35000,r:4.8,rv:40,g:["Sinhala","English"],bg:"#000",s:"#FECD04",yrs:8,size:"Solo host",
+     bio:"A bilingual compere who keeps weddings and corporate nights on time and the crowd on its feet, from the grand entrance to the last dance."},
+    {id:"hasini-hosts",ev:["Corporate","Cultural","Concert"],n:"Hasini Hosts",c:"Presenter",l:"Galle",p:30000,r:4.7,rv:18,g:["English","Tamil","Sinhala"],bg:"#FECD04",s:"#000",yrs:5,size:"Solo host",
+     bio:"Trilingual host for award nights, launches and cultural shows along the south coast."},
+    /* crew */
+    {id:"loudhouse-sound",ev:["Wedding","Corporate","Concert","Festival","Party"],n:"Loudhouse Sound & Light",c:"Sound & lights",l:"Colombo",p:85000,r:4.9,rv:47,g:["PA system","Stage lighting","LED wall"],bg:"#000",s:"#FECD04",yrs:11,size:"6-person crew",
+     d:{crowd:1500,equip:"Line-array PA, digital mixer, wireless mics, moving-head and wash lights, haze, 3 x 2 m LED wall, truss and stage decks.",
+        pk:[["Basic","PA and mics for up to 150 guests",85000],["Standard","PA, wash lights and a sound engineer, up to 400 guests",140000],["Full show","Line array, moving heads, LED wall and stage, up to 1,500",260000]]},
+     bio:"Sound, lights and staging for weddings, concerts and corporate shows, with an engineer on the desk all night."},
+    {id:"hill-country-audio",ev:["Wedding","Cultural","Party"],n:"Hill Country Audio",c:"Sound & lights",l:"Kandy",p:60000,r:4.7,rv:22,g:["PA system","DJ booth","Uplighting"],bg:"#FECD04",s:"#000",yrs:7,size:"4-person crew",
+     d:{crowd:500,equip:"Powered PA, DJ booth, wireless mics, LED uplighting and a small lighting truss.",
+        pk:[["Basic","PA for speeches and a DJ, up to 120 guests",60000],["Standard","PA, DJ booth and uplighting, up to 300",95000],["Full show","Band-ready PA, truss lights and engineer, up to 500",150000]]},
+     bio:"Reliable sound and lighting for hill-country weddings and parties, set up before guests arrive."},
+    {id:"frame-feather",ev:["Wedding","Corporate","Party","Concert"],n:"Frame & Feather Studio",c:"Photo & video",l:"Colombo",p:75000,r:4.9,rv:36,g:["Photography","Video","Drone"],bg:"#DCDAD4",s:"#E0362C",yrs:9,size:"3-person team",
+     d:{deliv:"Edited photos in 2 weeks, film in 6 weeks",
+        pk:[["Photos","One photographer, 6 hours, 300+ edited photos",75000],["Photo + film","Photographer and videographer, highlight film",140000],["Everything","Two photographers, film, drone and same-day reel",210000]]},
+     bio:"Candid wedding and event photography with cinematic highlight films. Drone shots where the venue allows."},
+    {id:"southern-lens",ev:["Wedding","Festival","Concert"],n:"Southern Lens Films",c:"Photo & video",l:"Galle",p:90000,r:4.8,rv:19,g:["Video","Reels","Drone"],bg:"#E0362C",s:"#FECD04",yrs:6,size:"2-person team",
+     d:{deliv:"Reels in 3 days, full film in 4 weeks",
+        pk:[["Reels","Three vertical reels for social media",90000],["Highlight film","4 to 6 minute film plus reels",150000],["Full coverage","Full film, reels, drone and raw footage",220000]]},
+     bio:"Event films and social-ready reels shot on the south coast, from beach weddings to festival stages."},
+    /* venues */
+    {id:"kingfisher-ballroom",ev:["Wedding","Corporate","Party"],n:"Kingfisher Ballroom",c:"Hotel",l:"Colombo",p:450000,r:4.8,rv:29,g:["Air-conditioned","Parking","In-house sound"],bg:"#FECD04",s:"#000",yrs:20,size:"Up to 400 seated",
+     d:{seated:400,standing:600,io:"Indoor",limit:"Music until 11:30 PM",
+        pk:[["Half day","Up to 5 hours, tables and chairs included",450000],["Full day","Morning to midnight, bridal suite included",750000]]},
+     bio:"A pillar-free ballroom with a built-in stage, dance floor and in-house sound, ten minutes from Colombo Fort."},
+    {id:"the-deck-negombo",ev:["Party","Corporate","Concert"],n:"The Deck Negombo",c:"Club & bar",l:"Negombo",p:150000,r:4.6,rv:33,g:["Beachfront","Bar","Stage"],bg:"#000",s:"#E0362C",yrs:6,size:"Up to 300 standing",
+     d:{seated:120,standing:300,io:"Indoor & outdoor",limit:"Music until 1 AM",
+        pk:[["Evening","6 PM to midnight, bar on consumption",150000],["Late night","6 PM to 1 AM, DJ booth and lights included",220000]]},
+     bio:"A beachfront deck and bar with a small stage, made for sundowners, launches and late DJ nights."},
+    {id:"kandy-lake-hall",ev:["Wedding","Cultural","Corporate"],n:"Lakeview Reception Hall",c:"Hall",l:"Kandy",p:120000,r:4.5,rv:14,g:["Air-conditioned","Parking","Lake view"],bg:"#DCDAD4",s:"#FECD04",yrs:12,size:"Up to 250 seated",
+     d:{seated:250,standing:350,io:"Indoor",limit:"Music until 10:30 PM",
+        pk:[["Half day","Up to 5 hours",120000],["Full day","8 AM to 10:30 PM",190000]]},
+     bio:"A bright reception hall overlooking the lake, popular for homecomings, cultural shows and company events."},
+    {id:"palm-grove-gardens",ev:["Wedding","Festival","Party"],n:"Palm Grove Gardens",c:"Outdoor",l:"Galle",p:200000,r:4.9,rv:21,g:["Garden","Parking","Generator"],bg:"#E0362C",s:"#000",yrs:8,size:"Up to 500 standing",
+     d:{seated:300,standing:500,io:"Outdoor",limit:"Music until 11 PM",
+        pk:[["Evening","4 PM to 11 PM, lawn and lighting",200000],["Full day","Ceremony and reception, with tent option",320000]]},
+     bio:"Three acres of coconut-palm lawn near Galle, with a covered stage area and backup power for evening events."}
   ];

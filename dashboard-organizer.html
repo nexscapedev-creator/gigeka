@@ -39,7 +39,7 @@
   <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
 </div><header class="nav" id="nav">
   <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
-  <ul id="navlinks"><li><a href="discover.html">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <ul id="navlinks"><li><a href="discover.html">Discover</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
   <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
 </header><div id="main" tabindex="-1"></div><main class="page">
@@ -50,19 +50,20 @@
     <a href="#bookings">Bookings <em id="pendBadge" hidden>0</em></a>
     <a href="#events">Events</a>
     <a href="#shortlist">Shortlist</a>
-    <a href="discover.html" class="cta">Find artists</a>
+    <a href="#" class="cta" data-plan>Plan an event</a>
+    <a href="discover.html">Discover</a>
     <p class="switch"><a href="#" data-logout>Log out</a></p>
   </nav>
   <div class="main" id="overview">
     <div class="main-head">
       <div><p class="muted" style="font-weight:600" id="greet">&nbsp;</p><h1 id="dashTitle">Your gigs at a glance</h1></div>
-      <div class="actions"><a class="btn" href="discover.html">Find an artist</a></div>
+      <div class="actions"><button class="btn" type="button" data-plan>Plan an event</button><a class="btn ghost" href="discover.html">Discover</a></div>
     </div>
     <div class="kpis">
       <div class="kpi"><span>Upcoming events</span><b id="kEvents">0</b></div>
       <div class="kpi"><span>Waiting for reply</span><b id="kPend">0</b></div>
-      <div class="kpi"><span>Confirmed acts</span><b id="kConf">0</b></div>
-      <div class="kpi"><span>Saved artists</span><b id="kSaved">0</b></div>
+      <div class="kpi"><span>Confirmed bookings</span><b id="kConf">0</b></div>
+      <div class="kpi"><span>Shortlisted</span><b id="kSaved">0</b></div>
     </div>
     <div id="toReview"></div>
     <div class="panels">
@@ -70,10 +71,11 @@
         <header><h2>Bookings</h2><div class="chips" id="bFilter" style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="requested">Requested</button><button class="chip" aria-pressed="false" data-f="accepted">Confirmed</button><button class="chip" aria-pressed="false" data-f="closed">Closed</button>
         </div></header>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Artist</th><th>Event</th><th>Date</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="bRows"></tbody></table></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Booked</th><th>Event</th><th>Date</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="bRows"></tbody></table></div>
       </section>
       <div style="display:grid;gap:24px;align-content:start">
-        <section class="panel" id="events"><header><h2>Upcoming events</h2></header><ul class="list" id="eList"></ul></section>
+        <section class="panel" id="events"><header><h2>Your events</h2><button class="btn sm" type="button" data-plan>+ Plan</button></header>
+          <div class="pad"><div class="ev-cards" id="evCards"></div></div><ul class="list" id="eList"></ul></section>
         <section class="panel"><header><h2>Copyright check</h2><a href="copyright.html" style="font-weight:600">Guide</a></header>
           <div class="pad"><p>Before each event, check who covers music licensing at your venue and whether recordings or live streams need extra permission.</p></div></section>
       </div>
@@ -101,8 +103,8 @@ $("av").textContent = GE.initials(me.name); $("whoName").textContent = me.name;
 $("whoRole").textContent = (me.role==="venue"?"Venue":"Organizer") + (me.city ? ", " + me.city : "");
 $("greet").textContent = `${GE.greet()}, ${first}`;
 if(me.role==="venue") $("dashTitle").textContent = "Your venue's line-up";
-try{ if(sessionStorage.getItem("ge-fresh")){ sessionStorage.removeItem("ge-fresh"); GE.toast(`Welcome, ${first}! Find an artist to send your first request`); } }catch(_){}
-let list = [], all = [], filter = "all";
+try{ if(sessionStorage.getItem("ge-fresh")){ sessionStorage.removeItem("ge-fresh"); GE.toast(`Welcome, ${first}! Plan your first event to get started`); } }catch(_){}
+let list = [], all = [], plans = [], filter = "all";
 const L = {requested:"Requested",accepted:"Confirmed",declined:"Declined",cancelled:"Cancelled",completed:"Completed"};
 const today = GEDB.today();
 const canReview = b => !b.reviewed && (b.status === "completed" || (b.status === "accepted" && b.day <= today));
@@ -114,12 +116,18 @@ function draw(){
       <td><span class="st ${b.status}">${T(L[b.status])}</span></td><td>${act}</td></tr>`; }).join("")
     : `<tr><td colspan="5" class="empty-p">${list.length ? "Nothing in this view." : `No bookings yet. <a href="discover.html">Find an artist</a> and send your first request.`}</td></tr>`;
   const live = list.filter(b => b.day >= today && ["requested","accepted"].includes(b.status));
-  const evs = {}; live.forEach(b => { const k = b.event_name+"|"+b.day; (evs[k] ||= {e:b.event_name, d:b.day, city:b.city, acts:[]}).acts.push(b); });
+  const up = plans.filter(e => e.day >= today);
+  $("evCards").innerHTML = up.length ? up.map(e => { const p = GE.dparts(e.day), pr = GE.eventProgress(e, list);
+    return `<a class="ev-card" href="event-plan.html#${encodeURIComponent(e.id)}"><div style="display:flex;gap:12px;align-items:center"><span class="date-chip"><small>${p.m}</small><span>${p.d}</span></span>
+      <div style="flex:1"><b>${E(e.name)}</b><br><span class="muted">${E(e.type||"Event")}${e.city?" · "+E(e.city):""}</span></div></div>
+      <div class="progress ${pr.pct===100?"full":""}"><i style="width:${pr.pct}%"></i></div><span class="muted" style="font-weight:600">${pr.total && pr.ok===pr.total ? "All booked ✓" : `${pr.ok} of ${pr.total} confirmed`}</span></a>`; }).join("")
+    : `<p class="empty-p" style="padding:0">Plan an event to book the venue, artists, crew, MC and photographer in one place. <button class="btn sm" type="button" data-plan style="margin-left:6px">Plan an event</button></p>`;
+  const evs = {}; live.filter(b => !b.event_id || !plans.some(e => e.id === b.event_id)).forEach(b => { const k = b.event_name+"|"+b.day; (evs[k] ||= {e:b.event_name, d:b.day, city:b.city, acts:[]}).acts.push(b); });
   const ev = Object.values(evs).sort((a,b)=>a.d.localeCompare(b.d));
   $("eList").innerHTML = ev.length ? ev.map(x => { const p = GE.dparts(x.d); const c = x.acts.filter(a=>a.status==="accepted").length;
-    return `<li><span class="date-chip"><small>${p.m}</small><span>${p.d}</span></span><div style="flex:1"><b>${E(x.e)}</b><br><span class="muted">${E(x.city)} · ${c} of ${x.acts.length} acts confirmed</span></div></li>`; }).join("") : `<li class="empty-p">Events appear here when you send booking requests.</li>`;
+    return `<li><span class="date-chip"><small>${p.m}</small><span>${p.d}</span></span><div style="flex:1"><b>${E(x.e)}</b><br><span class="muted">${E(x.city)} · ${c} of ${x.acts.length} confirmed · direct requests</span></div></li>`; }).join("") : "";
   const pend = list.filter(b => b.status==="requested" && b.day>=today).length;
-  $("kEvents").textContent = ev.length; $("kPend").textContent = pend; $("kConf").textContent = live.filter(b=>b.status==="accepted").length;
+  $("kEvents").textContent = up.length + ev.length; $("kPend").textContent = pend; $("kConf").textContent = live.filter(b=>b.status==="accepted").length;
   const pb = $("pendBadge"); pb.hidden = !pend; pb.textContent = pend;
   const rv = list.filter(canReview);
   $("toReview").innerHTML = rv.map(b => `<section class="panel" style="margin-bottom:24px" data-rv="${b.id}"><header><h2 style="font-size:1.4rem">How was ${E(b.artist_name)}?</h2><span class="muted" style="font-weight:600">${E(b.event_name)}</span></header>
@@ -131,7 +139,7 @@ function draw(){
 function drawShort(){
   const ids = [...GE.saved]; const sv = all.filter(a => ids.includes(a.id));
   $("kSaved").textContent = sv.length;
-  $("sList").innerHTML = sv.length ? sv.map(GE.poster).join("") : `<p class="empty-p">Tap the heart on any artist to save them here. <a href="discover.html">Browse artists</a></p>`;
+  $("sList").innerHTML = sv.length ? sv.map(GE.poster).join("") : `<p class="empty-p">Tap the heart on anyone you like to save them here. <a href="discover.html">Browse Discover</a></p>`;
 }
 $("bFilter").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if(!b) return; filter = b.dataset.f;
   document.querySelectorAll("#bFilter .chip").forEach(c=>c.setAttribute("aria-pressed", c===b)); draw(); });
@@ -152,7 +160,9 @@ document.addEventListener("submit", async e => {
   catch(x){ o.textContent = x.friendly?x.message:"Couldn't post your review. Try again."; o.classList.add("err"); }
 });
 document.addEventListener("ge:saved", drawShort);
-try{ [list, all] = await Promise.all([GEDB.myBookings(), GEDB.listArtists()]); }catch(x){ console.error(x); }
+try{ [list, all, plans] = await Promise.all([GEDB.myBookings(), GEDB.listArtists(), GEDB.myEvents()]); }catch(x){ console.error(x); }
+document.addEventListener("click", async e => { const b = e.target.closest("[data-plan]"); if(!b) return; e.preventDefault();
+  const saved = await GE.eventDialog(); if(saved) location.href = "event-plan.html#" + encodeURIComponent(saved.id); });
 draw();
 GE.motion();
 gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{

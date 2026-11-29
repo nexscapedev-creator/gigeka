@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artist dashboard – GigEka</title>
+<title>My dashboard – GigEka</title>
 <meta name="description" content="Manage your GigEka booking requests, gigs and profile.">
 <link rel="canonical" href="https://gigeka-lk.vercel.app/dashboard-artist.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
@@ -50,7 +50,7 @@
   <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
 </div><header class="nav" id="nav">
   <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
-  <ul id="navlinks"><li><a href="discover.html">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <ul id="navlinks"><li><a href="discover.html">Discover</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
   <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
 </header>
@@ -106,7 +106,7 @@
 (async () => {
 const me = await GE.requireUser("artist");
 const $ = id => document.getElementById(id), E = GE.esc, T = GE.t;
-$("av").textContent = GE.initials(me.name); $("whoName").textContent = me.name; $("whoRole").textContent = "Artist" + (me.city ? ", " + me.city : "");
+$("av").textContent = GE.initials(me.name); $("whoName").textContent = me.name; $("whoRole").textContent = ({artist:"Artist",crew:"Crew",venue:"Venue"}[me.role]||"Artist") + (me.city ? ", " + me.city : "");
 $("greet").textContent = `${GE.greet()}, ${me.name.split(" ")[0]}`;
 let artist = await GEDB.myArtist(), list = [];
 const L = {requested:"New",accepted:"Confirmed",declined:"Declined",cancelled:"Cancelled",completed:"Completed"};
@@ -116,8 +116,8 @@ function setup(){
   else if(!artist.published) box.innerHTML = `<div class="notice soft" style="margin-bottom:24px">Your profile is private. Switch it to public when you're ready to get requests. <a href="onboarding.html">Edit profile</a></div>`;
   else box.innerHTML = "";
   if(artist && artist.published){ const l = $("pubLink"); l.hidden = false; l.href = "artist.html#" + encodeURIComponent(artist.id); }
-  const items = [["Act name and bio", artist && artist.bio.length>=30],["Genres and events", artist && artist.g.length && artist.ev.length],["Starting price", artist && artist.p>0],
-    ["Photo", artist && artist.photo],["Audio or video sample", artist && artist.clip],["Public profile", artist && artist.published]];
+  const items = [[me.role==="venue"?"Venue name and description":me.role==="crew"?"Name and description":"Act name and bio", artist && artist.bio.length>=30],[me.role==="venue"?"Features and events":me.role==="crew"?"Services and events":"Genres and events", artist && artist.g.length && artist.ev.length],["Starting price", artist && artist.p>0],
+    ["Photo", artist && artist.photo],[me.role==="artist"?"Audio or video sample":"Video or portfolio link", artist && artist.clip],["Public profile", artist && artist.published]];
   const done = items.filter(x=>x[1]).length;
   $("todo").innerHTML = items.map(x=>`<li class="${x[1]?"done":""}">${x[0]}</li>`).join("");
   $("pmText").textContent = `${done} of ${items.length} done`;
