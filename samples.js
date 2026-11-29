@@ -1,0 +1,27 @@
+/* sample artists shown until real artists join (config.showSamples) */
+window.GE_SAMPLES = [
+    {id:"ruwan-monsoons",ev:["Wedding","Corporate","Party"],n:"Ruwan & The Monsoons",c:"Band",l:"Colombo",p:180000,r:4.9,rv:38,g:["Baila","Pop"],bg:"#FECD04",s:"#E0362C",yrs:12,size:"6-piece band",
+     bio:"A six-piece band that has kept Colombo dance floors full for over a decade, moving from golden-era baila to current Sinhala pop in one set."},
+    {id:"dj-nethmi",ev:["Wedding","Corporate","Party"],n:"DJ Nethmi",c:"DJ",l:"Colombo",p:60000,r:4.8,rv:52,g:["House","Retro"],bg:"#E0362C",s:"#FECD04",yrs:7,size:"Solo DJ",
+     bio:"Retro-to-house sets built for weddings, launches and late nights, with her own sound and lighting rig."},
+    {id:"kalu-ganga-quartet",ev:["Wedding","Corporate","Concert"],n:"Kalu Ganga Quartet",c:"Instrumental",l:"Galle",p:90000,r:4.7,rv:21,g:["Jazz","Strings"],bg:"#1A1A1A",s:"#FECD04",yrs:9,size:"Quartet",
+     bio:"Jazz standards and string arrangements of Sri Lankan classics for dinners, hotels and receptions on the south coast."},
+    {id:"sanduni-perera",ev:["Wedding","Cultural"],n:"Sanduni Perera",c:"Vocalist",l:"Kandy",p:45000,r:4.9,rv:30,g:["Sinhala classics"],bg:"#FECD04",s:"#000",yrs:6,size:"Solo vocalist",
+     bio:"Classic Sinhala songs with backing tracks or a live keyboardist, for weddings, homecomings and cultural events."},
+    {id:"night-bus-jaffna",ev:["Festival","Concert","Party"],n:"Night Bus Jaffna",c:"Band",l:"Jaffna",p:120000,r:4.6,rv:17,g:["Rock","Tamil indie"],bg:"#DCDAD4",s:"#E0362C",yrs:5,size:"4-piece band",
+     bio:"Loud, original Tamil indie rock with a few well-chosen covers. Best for festivals and campus nights."},
+    {id:"tharindu-beats",ev:["Party","Festival"],n:"Tharindu Beats",c:"DJ",l:"Negombo",p:40000,r:4.5,rv:44,g:["Hip hop","Baila remix"],bg:"#000",s:"#E0362C",yrs:4,size:"Solo DJ",
+     bio:"Hip hop and baila remixes for beach parties and private events along the west coast."},
+    {id:"hela-drums",ev:["Wedding","Cultural","Festival","Corporate"],n:"Hela Drums Ensemble",c:"Instrumental",l:"Kandy",p:75000,r:5.0,rv:26,g:["Traditional"],bg:"#E0362C",s:"#000",yrs:15,size:"8 drummers",
+     bio:"Traditional Kandyan drumming for entrances, perahera-style processions and openings that need a big moment."},
+    {id:"amaya-acoustic",ev:["Wedding","Party"],n:"Amaya Acoustic",c:"Vocalist",l:"Colombo",p:55000,r:4.7,rv:33,g:["Acoustic","Weddings"],bg:"#DCDAD4",s:"#FECD04",yrs:5,size:"Duo",
+     bio:"Voice-and-guitar duo playing gentle English and Sinhala covers for ceremonies, cafés and sundowners."},
+    {id:"the-coconut-horns",ev:["Wedding","Festival","Corporate"],n:"The Coconut Horns",c:"Band",l:"Galle",p:150000,r:4.8,rv:19,g:["Funk","Brass"],bg:"#000",s:"#FECD04",yrs:8,size:"9-piece brass band",
+     bio:"A brass-heavy funk band that turns hotel lawns into dance floors. Bring space for the horns."},
+    {id:"dj-kavee",ev:["Party","Festival"],n:"DJ Kavee",c:"DJ",l:"Kandy",p:50000,r:4.6,rv:28,g:["EDM","Bollywood"],bg:"#FECD04",s:"#000",yrs:6,size:"Solo DJ",
+     bio:"High-energy EDM and Bollywood sets for campus events and hill-country celebrations."},
+    {id:"malith-sitar",ev:["Corporate","Cultural","Concert"],n:"Malith on Sitar",c:"Instrumental",l:"Colombo",p:35000,r:4.9,rv:14,g:["Classical","Fusion"],bg:"#DCDAD4",s:"#000",yrs:10,size:"Solo + tabla",
+     bio:"North Indian classical and fusion pieces for intimate dinners, galleries and yoga retreats."},
+    {id:"jaffna-voices",ev:["Cultural","Concert","Wedding"],n:"Jaffna Voices Choir",c:"Vocalist",l:"Jaffna",p:65000,r:4.7,rv:12,g:["Choir","Carnatic"],bg:"#E0362C",s:"#FECD04",yrs:11,size:"16 voices",
+     bio:"A sixteen-voice choir singing Carnatic pieces and hymns for ceremonies, festivals and concerts."}
+  ];
