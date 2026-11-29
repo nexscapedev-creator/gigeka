@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GigEka – Bringing Every Gig Together</title>
+<meta name="description" content="Discover and book bands, DJs, vocalists and instrumentalists across Sri Lanka. Send booking requests and keep every gig detail in one place.">
+<link rel="canonical" href="https://gigeka-lk.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
+<meta property="og:title" content="GigEka – Bringing Every Gig Together"><meta property="og:description" content="Discover and book bands, DJs, vocalists and instrumentalists across Sri Lanka. Send booking requests and keep every gig detail in one place.">
+<meta property="og:url" content="https://gigeka-lk.vercel.app/"><meta property="og:image" content="https://gigeka-lk.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FECD04">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ---------- HERO ---------- */
+.hero{height:100vh;min-height:640px;position:relative;overflow:hidden;display:grid;place-items:center}
+.hero-inner{width:var(--wrap);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3vw;padding-top:60px}
+.stage{position:relative;aspect-ratio:1;width:min(44vw,520px)}
+.sleeve{position:absolute;inset:0;background:var(--ink);border-radius:10px;z-index:2;display:grid;place-items:center;box-shadow:10px 10px 0 var(--gig)}
+.sleeve::after{content:"";position:absolute;inset:14px;border:2px solid #333;border-radius:4px}
+.sleeve img{width:78%;position:relative;z-index:1}
+.sleeve .cat{position:absolute;bottom:22px;left:26px;right:26px;display:flex;justify-content:space-between;color:var(--gig);font-weight:600;font-size:.85rem;z-index:1}
+.record{position:absolute;inset:4%;z-index:1}
+.hero-copy h1{font-size:clamp(3rem,7.4vw,7rem)}
+.hero-copy h1 .line{display:block;overflow:hidden}
+.hero-copy h1 .line span{display:inline-block}
+.hero-copy .lede{margin:1.4rem 0 2rem}
+.hero-copy .ctas{display:flex;flex-wrap:wrap;gap:1rem}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-weight:600;font-size:.9rem;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-cue i{width:2px;height:34px;background:var(--ink);display:block;transform-origin:top;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.sunburst{position:absolute;width:160vmax;height:160vmax;left:50%;top:50%;translate:-50% -50%;z-index:-1;opacity:.5;
+  background:repeating-conic-gradient(var(--paper) 0 6deg, var(--paper-2) 6deg 12deg);
+  -webkit-mask:radial-gradient(circle, #000 0 30%, transparent 65%);mask:radial-gradient(circle, #000 0 30%, transparent 65%)}
+@media (max-width:860px){
+  .hero{height:auto;min-height:100vh;padding:110px 0 80px}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .stage{width:min(72vw,380px);margin-inline:auto 20%}
+  .scroll-cue{display:none}
+}
+
+/* ---------- TICKER ---------- */
+.ticker{background:var(--ink);color:var(--gig);border-block:3px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-1.5deg);margin:40px -2vw;position:relative;z-index:3}
+.ticker-track{display:inline-flex;font:400 clamp(1.4rem,3vw,2.4rem)/1 var(--display)}
+.ticker-track span{padding-inline:.6em;display:inline-flex;align-items:center;gap:1.2em}
+.ticker-track span::after{content:"";width:.7em;height:.7em;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 18%,var(--gig) 20% 45%, var(--cherry) 47%)}
+
+/* ---------- PROBLEMS ---------- */
+.section{padding:clamp(80px,12vw,160px) 0}
+.problems h2{max-width:11em}
+.problems .lede{margin-top:1.2rem}
+.rows{margin-top:56px;border-top:3px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:26px 0;border-bottom:3px solid var(--line);align-items:center}
+.row .old{font-size:clamp(1.05rem,1.8vw,1.35rem);color:var(--mute);position:relative;justify-self:start}
+.row .old .t{background:linear-gradient(var(--cherry),var(--cherry)) no-repeat 0 58%/0% 4px}
+.row .new{font:800 clamp(1.1rem,2vw,1.5rem)/1.25 var(--body);display:flex;gap:.7em;align-items:center}
+.row .new::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--gig);border:3px solid var(--line);box-shadow:inset 0 0 0 5px var(--gig), inset 0 0 0 8px var(--shade)}
+.rows-head{display:grid;grid-template-columns:1fr 1fr;gap:4vw;font-weight:800;padding:14px 0}
+@media (max-width:700px){.row,.rows-head{grid-template-columns:1fr;gap:10px}.rows-head span:last-child{display:none}}
+
+/* ---------- TRACKLIST (horizontal) ---------- */
+.tracks{background:var(--gig);border-block:3px solid var(--line);overflow:hidden}
+.tracks-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:40px;min-height:600px}
+.tracks-head{width:var(--wrap);margin-inline:auto;display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.tracks-head p{max-width:24em;font-weight:600}
+.tracks-rail{display:flex;gap:28px;padding-left:4vw;padding-right:4vw;width:max-content}
+.track{width:min(380px,78vw);flex:none;background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:28px;box-shadow:8px 8px 0 var(--shade);display:flex;flex-direction:column;gap:14px;min-height:340px;position:relative}
+.track .num{font:400 3.6rem/1 var(--display);display:flex;justify-content:space-between;align-items:start}
+.track .num em{font:600 .95rem var(--body);font-style:normal;background:var(--ink);color:var(--gig);padding:.25em .7em;border-radius:999px}
+.track h3{font-size:1.9rem}
+.track ul{list-style:none;display:grid;gap:8px;margin-top:auto}
+.track li{padding-left:1.2em;position:relative;font-size:1rem}
+.track li::before{content:"";position:absolute;left:0;top:.55em;width:.55em;height:.55em;border-radius:50%;background:var(--ink)}
+.track .bar{height:8px;border:2px solid var(--line);border-radius:9px;overflow:hidden}
+.track .bar i{display:block;height:100%;background:var(--cherry);transform-origin:left;transform:scaleX(0)}
+.tracks-progress{width:var(--wrap);margin-inline:auto;height:6px;background:rgba(0,0,0,.15);border-radius:9px;overflow:hidden}
+.tracks-progress i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- DISCOVER ---------- */
+.discover-head{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:end}
+@media (max-width:860px){.discover-head{grid-template-columns:1fr}}
+.filters{margin:48px 0 36px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:18px 22px;border:3px solid var(--line);border-radius:14px;background:var(--paper-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .95rem var(--body);padding:.45em 1em;border:2px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--gig)}
+.filters label{font-weight:600;display:flex;gap:.6em;align-items:center;font-size:.95rem}
+.filters select,.filters input[type=search]{font:inherit;font-weight:400;padding:.4em .7em;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+.filters input[type=range]{accent-color:var(--ink);width:140px}
+.filters output{min-width:6.5em;font-variant-numeric:tabular-nums}
+ .sample-note{margin-top:22px;color:var(--mute);font-size:.92rem}
+
+/* ---------- SIDES ---------- */
+.sides{background:var(--ink);color:var(--paper)}
+.sides h2{color:var(--gig)}
+.side-toggle{display:inline-flex;border:3px solid var(--gig);border-radius:999px;margin:36px 0 50px;padding:4px;gap:4px}
+.side-toggle button{font:400 1.1rem var(--display);padding:.6em 1.3em;border-radius:999px;border:0;background:transparent;color:var(--gig);cursor:pointer}
+.side-toggle button[aria-selected="true"]{background:var(--gig);color:var(--ink)}
+.side-grid{display:grid;grid-template-columns:320px 1fr;gap:5vw;align-items:center}
+@media (max-width:860px){.side-grid{grid-template-columns:1fr}}
+.mini-record{width:100%;max-width:320px;aspect-ratio:1;border-radius:50%;position:relative;
+ background:radial-gradient(circle,#000 0 3%, var(--gig) 3.3% 21%, #000 21.5%), repeating-radial-gradient(circle,#111 0 2px,#222 2px 4px)}
+.mini-record span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:400 2rem var(--display);color:var(--ink)}
+.side-panel h3{font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--paper);margin-bottom:22px}
+.side-panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 30px}
+@media (max-width:600px){.side-panel ul{grid-template-columns:1fr}}
+.side-panel li{border-top:2px solid #444;padding-top:12px}
+.side-panel li b{display:block;color:var(--gig)}
+.side-panel[hidden]{display:none}
+
+/* ---------- COPYRIGHT ---------- */
+.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;margin-top:50px}
+@media (max-width:860px){.copy-grid{grid-template-columns:1fr}}
+.features dl{display:grid;gap:18px}
+.features dt{font:400 1.3rem var(--display)}
+.features dd{color:var(--sub);max-width:30em}
+.checklist{border:3px solid var(--line);border-radius:14px;background:var(--paper-2);padding:26px;box-shadow:8px 8px 0 var(--gig), 8px 8px 0 3px var(--shade)}
+.checklist h3{font-size:1.6rem;margin-bottom:6px}
+.vu{display:flex;gap:4px;margin:18px 0 20px;height:26px}
+.vu i{flex:1;border:2px solid var(--line);border-radius:3px;background:var(--paper)}
+.vu i.on{background:var(--gig)}
+.vu i.on.hot{background:var(--cherry)}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:2px solid rgba(0,0,0,.15);cursor:pointer}
+.checklist input{width:22px;height:22px;accent-color:var(--ink);margin-top:3px;flex:none}
+.check-status{margin-top:14px;font-weight:800}
+.notice{margin-top:44px;border-left:8px solid var(--cherry);padding:16px 22px;background:var(--paper-2);max-width:60em}
+.notice b{display:block;margin-bottom:4px}
+
+/* ---------- SETLIST ---------- */
+.setlist{background:var(--paper-2);border-top:3px solid var(--line)}
+.setlist-paper{background:var(--paper);border:3px solid var(--line);max-width:760px;margin:50px auto 0;padding:40px clamp(22px,5vw,56px);rotate:-1deg;box-shadow:10px 10px 0 var(--shade);position:relative}
+.setlist-paper::before{content:"";position:absolute;top:-16px;left:50%;width:120px;height:32px;translate:-50% 0;background:rgba(254,205,4,.85);rotate:2deg;border:2px solid rgba(0,0,0,.2)}
+.set{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:2px dashed var(--line)}
+.set:last-child{border-bottom:0}
+.set .tag{font:400 1rem var(--display);align-self:start;padding:.3em .6em;border:2px solid var(--line);border-radius:6px;text-align:center}
+.set .tag.core{background:var(--gig)}
+.set .tag.high{background:var(--ink);color:var(--gig)}
+.set .tag.future{border-style:dashed}
+.set h3{font-size:1.35rem}
+.set p{font-size:1rem;color:var(--sub)}
+
+/* ---------- CTA / FOOTER ---------- */
+.cta{text-align:center}
+.cta h2{font-size:clamp(3rem,9vw,8rem)}
+.cta .lede{margin:22px auto 34px}
+.signup{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:720px;margin-inline:auto}
+.signup input,.signup select{font:inherit;padding:.8em 1.1em;border:3px solid var(--line);border-radius:999px;background:var(--paper);min-width:0}
+.signup input{flex:1 1 260px}
+.form-msg{margin-top:18px;font-weight:600;min-height:1.5em}
+
+
+.hero-copy .ctas .btn{}
+</style>
+<script>try{var t=localStorage.getItem("ge-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("ge-loaded"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" role="status" aria-label="Loading GigEka">
+  <div class="vx-bg" id="vxBg">
+    <div class="vx-band b1" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+    <div class="vx-band b2" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+  </div>
+  <div class="vx-stage" id="vxStage">
+    <div class="vx-eq" id="vxEq" aria-hidden="true"></div>
+    <svg class="vx-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="vx-ring-track" cx="50" cy="50" r="48" pathLength="100"/>
+      <circle class="vx-ring-prog" id="vxRing" cx="50" cy="50" r="48" pathLength="100"/>
+    </svg>
+    <div class="vx-record gk-disc" id="vxRecord" aria-hidden="true"><div class="gk-spin"><div class="gk-label"><svg class="gk-rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gkArcS" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text textLength="252" lengthAdjust="spacing"><textPath href="#gkArcS">GIGEKA ✦ DROP THE NEEDLE ✦ SIDE A ✦ 33⅓ RPM ✦</textPath></text></svg><img src="logo.webp" alt=""><i class="gk-hole"></i></div></div></div>
+    <div class="vx-arm" id="vxArm" aria-hidden="true"><i class="vx-pivot"></i><i class="vx-rod"></i><i class="vx-head"></i></div>
+  </div>
+  <div class="vx-status" aria-live="polite"><span class="vx-pct" id="vxPct">0%</span><span class="vx-msg dots" id="vxMsg">Getting the music ready</span></div>
+  <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
+</div><header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
+  <ul id="navlinks"><li><a href="discover.html">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</header>
+<div id="main" tabindex="-1"></div><main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="sunburst" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>
+          <span class="line"><span>Bringing</span></span>
+          <span class="line"><span>every gig</span></span>
+          <span class="line"><span>together.</span></span>
+        </h1>
+        <p class="lede">Find artists, send booking requests and keep every event detail in one place. Built for Sri Lanka's live music scene.</p>
+        <div class="ctas">
+          <a class="btn" href="discover.html">Find an artist</a>
+          <a class="btn ghost" href="for-artists.html">Join as an artist</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="record gk-disc" id="record"><div class="gk-spin"><div class="gk-label"><svg class="gk-rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gkArcH" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text textLength="252" lengthAdjust="spacing"><textPath href="#gkArcH">GIGEKA ✦ DROP THE NEEDLE ✦ SIDE A ✦ 33⅓ RPM ✦</textPath></text></svg><img src="logo.webp" alt=""><i class="gk-hole"></i></div></div></div>
+        <div class="sleeve" id="sleeve">
+          <img src="logo.webp" alt="">
+          <div class="cat"><span>GE-001</span><span>Colombo, LK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>Scroll to drop the needle</span><i></i></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker">
+      <span>Baila</span><span>Live bands</span><span>DJ sets</span><span>Jazz</span><span>Hela drums</span><span>Acoustic</span><span>Weddings</span><span>Corporate nights</span><span>Festivals</span>
+      <span>Baila</span><span>Live bands</span><span>DJ sets</span><span>Jazz</span><span>Hela drums</span><span>Acoustic</span><span>Weddings</span><span>Corporate nights</span><span>Festivals</span>
+    </div>
+  </div>
+
+  <!-- PROBLEMS -->
+  <section class="section problems" id="why">
+    <div class="wrap">
+      <h2>Your next gig shouldn't live in a DM thread.</h2>
+      <p class="lede">Booking a performer still runs on phone calls, social media messages and handshake deals. GigEka gives every booking a clear, documented process.</p>
+      <div class="rows-head"><span>How it works today</span><span>How it works on GigEka</span></div>
+      <div class="rows">
+        <div class="row"><p class="old"><span class="t">Finding the right performer takes weeks of asking around</span></p><p class="new">One searchable artist marketplace</p></div>
+        <div class="row"><p class="old"><span class="t">Bookings are scattered across chats and calls</span></p><p class="new">A booking request with a status you can track</p></div>
+        <div class="row"><p class="old"><span class="t">Great artists have no professional page to point to</span></p><p class="new">Artist profiles with portfolio, packages and reviews</p></div>
+        <div class="row"><p class="old"><span class="t">Event details end up in five different places</span></p><p class="new">Events and bookings kept together in one system</p></div>
+        <div class="row"><p class="old"><span class="t">Nobody's sure who agreed to what</span></p><p class="new">Documented booking details and digital agreements</p></div>
+        <div class="row"><p class="old"><span class="t">Music copyright gets ignored until it's a problem</span></p><p class="new">Copyright guidance, declarations and a pre-event checklist</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKLIST -->
+  <section class="tracks" id="how">
+    <div class="tracks-pin" id="tracksPin">
+      <div class="tracks-head">
+        <h2>How a booking plays out</h2>
+        <p>Five tracks from first search to final bow. Keep scrolling to play through them, or <a href="how-it-works.html">read the full guide</a>.</p>
+      </div>
+      <div class="tracks-rail" id="rail">
+        <article class="track"><div class="num">A1<em>Organizer</em></div><h3>Discover</h3><p>Search artists and bands by name, then narrow by category, location and budget.</p><ul><li>Portfolio photos, audio and video</li><li>Ratings from past organizers</li></ul><div class="bar"><i></i></div></article>
+        <article class="track"><div class="num">A2<em>Organizer</em></div><h3>Request</h3><p>Send a booking request with the event date, location, duration and requirements.</p><ul><li>Linked to your event record</li><li>Save artists for later</li></ul><div class="bar"><i></i></div></article>
+        <article class="track"><div class="num">A3<em>Artist</em></div><h3>Respond</h3><p>The artist accepts, declines or opens a discussion about the details.</p><ul><li>Availability and packages up front</li><li>Messages stay with the booking</li></ul><div class="bar"><i></i></div></article>
+        <article class="track"><div class="num">A4<em>Both</em></div><h3>Confirm</h3><p>Agreed terms are recorded in a digital booking agreement, with music usage declared where relevant.</p><ul><li>Status: requested, confirmed, cancelled, completed</li><li>Reminders before the event</li></ul><div class="bar"><i></i></div></article>
+        <article class="track"><div class="num">A5<em>Both</em></div><h3>Play &amp; review</h3><p>After the show, the organizer leaves a review and the booking moves into both histories.</p><ul><li>Reviews protected against abuse</li><li>Past and upcoming events in one view</li></ul><div class="bar"><i></i></div></article>
+      </div>
+      <div class="tracks-progress"><i id="trackProg"></i></div>
+    </div>
+  </section>
+
+  <!-- DISCOVER -->
+  <section class="section" id="discover">
+    <div class="wrap">
+      <div class="discover-head">
+        <h2>Who's playing your next event?</h2>
+        <p class="lede">Filter performers by what your event actually needs. Try it below.</p>
+      </div>
+      <div class="filters" role="search">
+        <div class="chips" id="chips" aria-label="Category">
+          <button class="chip" aria-pressed="true" data-cat="All">All</button>
+          <button class="chip" aria-pressed="false" data-cat="Band">Bands</button>
+          <button class="chip" aria-pressed="false" data-cat="DJ">DJs</button>
+          <button class="chip" aria-pressed="false" data-cat="Vocalist">Vocalists</button>
+          <button class="chip" aria-pressed="false" data-cat="Instrumental">Instrumental</button>
+        </div>
+        <label>Location
+          <select id="loc"><option>Anywhere</option><option>Colombo</option><option>Kandy</option><option>Galle</option><option>Jaffna</option><option>Negombo</option></select>
+        </label>
+        <label>Budget up to
+          <input type="range" id="budget" min="30000" max="200000" step="5000" value="200000">
+          <output id="budgetOut">LKR 200,000</output>
+        </label>
+        <label>Name <input type="search" id="q" placeholder="Artist or band"></label>
+      </div>
+      <div class="posters" id="posters"></div>
+      <p style="margin-top:22px"><a class="btn dark" href="discover.html">See all artists</a></p><p class="sample-note">These are sample profiles to show how discovery will work, not real artists on GigEka.</p>
+    </div>
+  </section>
+
+  <!-- SIDES -->
+  <section class="section sides" id="sides">
+    <div class="wrap">
+      <h2>Two sides, one record.</h2>
+      <div class="side-toggle" role="tablist" aria-label="Choose your side">
+        <button role="tab" id="tabA" aria-selected="true" aria-controls="panelA">Side A: Organizers</button>
+        <button role="tab" id="tabB" aria-selected="false" aria-controls="panelB">Side B: Artists</button>
+      </div>
+      <div class="side-grid">
+        <div class="mini-record" id="miniRecord" aria-hidden="true"><span id="sideLetter">A</span></div>
+        <div>
+          <div class="side-panel" id="panelA" role="tabpanel" aria-labelledby="tabA">
+            <h3>Plan the night without chasing anyone.</h3>
+            <ul>
+              <li><b>Create events</b>Dates, locations, descriptions and requirements in one record.</li>
+              <li><b>Discover and save artists</b>Build a shortlist before you commit.</li>
+              <li><b>Send booking requests</b>Everything the artist needs, in a single request.</li>
+              <li><b>Track progress</b>See which bookings are pending, confirmed or cancelled.</li>
+              <li><b>Manage line-ups</b>Confirmed performers and schedules per event.</li>
+              <li><b>Look back</b>Your past and upcoming events and booking history.</li>
+            </ul>
+          </div>
+          <div class="side-panel" id="panelB" role="tabpanel" aria-labelledby="tabB" hidden>
+            <h3>A professional home for your act.</h3>
+            <ul>
+              <li><b>Build your profile</b>Biography, genres, experience and location.</li>
+              <li><b>Show your work</b>Upload photos, audio and video to your portfolio.</li>
+              <li><b>Set packages</b>Make your availability and pricing clear up front.</li>
+              <li><b>Answer requests</b>Accept, decline or discuss incoming bookings.</li>
+              <li><b>See what's next</b>Upcoming performances in one calendar view.</li>
+              <li><b>Earn reviews</b>Build a reputation organizers can trust.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COPYRIGHT -->
+  <section class="section" id="copyright">
+    <div class="wrap">
+      <h2>Play it loud. Play it right.</h2>
+      <p class="lede" style="margin-top:1.2rem">Performing, recording, streaming and commercial use of music can each involve different rights. GigEka helps you spot and document those responsibilities before the event.</p>
+      <div class="copy-grid">
+        <div class="features">
+          <dl>
+            <div><dt>Music usage declaration</dt><dd>Record the music you plan to use at an event.</dd></div>
+            <div><dt>Copyright guidance</dt><dd>Plain-language explanations of copyright concepts and when permission may be needed.</dd></div>
+            <div><dt>Digital booking agreements</dt><dd>The responsibilities each side agreed to, written down.</dd></div>
+            <div><dt>Event documentation</dt><dd>Declarations and agreements stay attached to the event or booking.</dd></div>
+          </dl>
+        </div>
+        <div class="checklist">
+          <h3>Pre-event checklist</h3>
+          <p>Tick off what you've covered. This is a preview of the organizer checklist.</p>
+          <div class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <label><input type="checkbox"> I know which songs or recordings will be played or performed</label>
+          <label><input type="checkbox"> I've checked whether the event is public or commercial</label>
+          <label><input type="checkbox"> I've looked into permissions needed from rights holders or licensing bodies</label>
+          <label><input type="checkbox"> Recording or streaming plans are agreed with the performers</label>
+          <label><input type="checkbox"> The music usage declaration is attached to the booking</label>
+          <p class="check-status" id="checkStatus" aria-live="polite">0 of 5 covered</p>
+        </div>
+      </div>
+      <p style="margin-top:30px"><a class="btn dark" href="copyright.html">Read the copyright guide</a></p>
+      <div class="notice" style="margin-top:30px">
+        <b>Good to know</b>
+        A declaration or booking record on GigEka doesn't grant a copyright licence or guarantee legal compliance. What you need depends on the works, the rights involved, the type of use and Sri Lankan law. GigEka offers guidance and documentation, not licensing.
+      </div>
+    </div>
+  </section>
+
+  <!-- SETLIST -->
+  <section class="section setlist" id="roadmap">
+    <div class="wrap">
+      <h2 style="text-align:center">Tonight's setlist</h2>
+      <p class="lede" style="margin:1rem auto 0;text-align:center">What we're building first, and what comes in the encore.</p>
+      <div class="setlist-paper">
+        <div class="set"><span class="tag core">Core</span><div><h3>Accounts and roles</h3><p>Registration, login, verification and dashboards for organizers and artists.</p></div></div>
+        <div class="set"><span class="tag core">Core</span><div><h3>Artist profiles and discovery</h3><p>Profiles, portfolios, search and filters.</p></div></div>
+        <div class="set"><span class="tag core">Core</span><div><h3>Booking workflow</h3><p>Requests, artist responses and status tracking.</p></div></div>
+        <div class="set"><span class="tag high">High</span><div><h3>Event management</h3><p>Event records, performer assignment and schedules.</p></div></div>
+        <div class="set"><span class="tag high">High</span><div><h3>Copyright awareness</h3><p>Guidance, declarations, checklist and agreement records.</p></div></div>
+        <div class="set"><span class="tag">Later</span><div><h3>Messaging and reviews</h3><p>Conversations linked to bookings, and post-event feedback.</p></div></div>
+        <div class="set"><span class="tag future">Encore</span><div><h3>Payments and insights</h3><p>Advance payments, invoices and reporting, through a local gateway such as PayHere.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta" id="join">
+    <div class="wrap">
+      <h2>Get on the list.</h2>
+      <p class="lede">Sign-ups are open. Create a free account to book acts for your next event, or put your act in front of organizers across Sri Lanka.</p>
+      <div class="ctas" style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <a class="btn dark" href="login.html#register">Join as an organizer</a>
+        <a class="btn ghost" href="login.html?role=artist#register">Join as an artist</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><img src="logo.webp" alt="GigEka" width="102" height="70"><p style="margin-top:14px;max-width:18em">Bringing every gig together. Artist discovery and booking for Sri Lanka's live scene.</p></div>
+    <div><h4>Find talent</h4><ul><li><a href="discover.html">Discover artists</a></li><li><a href="events.html">Events</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="for-organizers.html">For organizers</a></li></ul></div>
+    <div><h4>Perform</h4><ul><li><a href="for-artists.html">For artists</a></li><li><a href="login.html?role=artist#register">Create a profile</a></li><li><a href="dashboard-artist.html">Artist dashboard</a></li><li><a href="copyright.html">Copyright &amp; licensing</a></li></ul></div>
+    <div><h4>GigEka</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="dashboard-organizer.html">Organizer dashboard</a></li></ul></div>
+  </div>
+  <small>© <span data-year>2026</span> GigEka. Profiles marked "Sample" show how GigEka works and aren't real artists.</small>
+</div></footer>
+<div class="spinner" aria-hidden="true"></div><script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="config.js"></script>
+<script>if(window.GE_CONFIG&&GE_CONFIG.supabaseUrl&&GE_CONFIG.supabaseKey)document.write('<script src="assets/js/supabase.js"><\/script>')</script>
+<script src="samples.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+const {fmt, reduce} = GE;
+const posters = document.getElementById("posters");
+let firstRender = true, state = {cat:"All", loc:"Anywhere", max:200000, q:""}, ALL = GE.artists;
+GEDB.listArtists().then(l => { ALL = l; render(); }).catch(console.error);
+function render(){
+  const list = ALL.filter(a => (state.cat==="All"||a.c===state.cat) && (state.loc==="Anywhere"||a.l===state.loc) && a.p<=state.max && a.n.toLowerCase().includes(state.q.toLowerCase())).sort((x,y)=>x.sample-y.sample).slice(0,8);
+  posters.innerHTML = list.length ? list.map(a=>GE.poster(a).replace('<article class="poster"','<article class="poster" data-paste')).join("") : `<div class="empty">No artists match those filters. Try a wider budget or another location.</div>`;
+  if(!reduce && !firstRender) gsap.from("#posters .poster",{y:30,autoAlpha:0,rotation:()=>gsap.utils.random(-3,3),duration:.5,stagger:.06,ease:"back.out(1.6)",overwrite:true});
+}
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));state.cat=b.dataset.cat;render()});
+document.getElementById("loc").addEventListener("change",e=>{state.loc=e.target.value;render()});
+document.getElementById("budget").addEventListener("input",e=>{state.max=+e.target.value;document.getElementById("budgetOut").textContent=fmt(state.max);render()});
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;render()});
+render(); firstRender=false;
+
+const tabs=[document.getElementById("tabA"),document.getElementById("tabB")];
+tabs.forEach((t,i)=>t.addEventListener("click",()=>{
+  tabs.forEach((x,j)=>x.setAttribute("aria-selected",i===j));
+  document.getElementById("panelA").hidden=i!==0; document.getElementById("panelB").hidden=i!==1;
+  document.getElementById("sideLetter").textContent=i?"B":"A";
+  if(!reduce){gsap.fromTo("#miniRecord",{rotationY:90},{rotationY:0,rotation:"+=180",duration:.6});gsap.from(`#panel${i?"B":"A"} li`,{y:16,autoAlpha:0,stagger:.05,duration:.4});}
+}));
+const boxes=[...document.querySelectorAll(".checklist input")], vu=[...document.querySelectorAll("#vu i")];
+boxes.forEach(b=>b.addEventListener("change",()=>{
+  const n=boxes.filter(b=>b.checked).length, lit=n*2;
+  vu.forEach((v,i)=>{v.classList.toggle("on",i<lit);v.classList.toggle("hot",i<lit&&i>=8)});
+  document.getElementById("checkStatus").textContent=n===5?"All 5 covered. Ready for showtime.":`${n} of 5 covered`;
+  if(!reduce) gsap.fromTo("#vu i.on",{scaleY:.4},{scaleY:1,duration:.3,stagger:.02,ease:"back.out(3)"});
+}));
+GE.motion();
+gsap.matchMedia().add({desktop:"(min-width: 861px) and (prefers-reduced-motion: no-preference)",mobile:"(max-width: 860px) and (prefers-reduced-motion: no-preference)"},(ctx)=>{
+  const {desktop}=ctx.conditions;
+  const intro = gsap.timeline({paused:true}).from(".hero-copy h1 .line span",{yPercent:110,duration:.9,stagger:.12})
+    .from(".hero-copy .lede, .hero-copy .ctas",{y:20,autoAlpha:0,stagger:.1,duration:.6},"-=.4")
+    .from(".stage",{y:-60,rotation:-8,autoAlpha:0,duration:GE.splashShown()?0:.9,ease:"back.out(1.4)",immediateRender:!GE.splashShown()},0.15);
+  GE.onReady(()=>intro.play());
+  gsap.timeline({scrollTrigger:{trigger:"#hero",start:"top top",end:desktop?"+=120%":"bottom 30%",scrub:1,pin:desktop,anticipatePin:1}})
+    .to("#record",{xPercent:desktop?46:0,yPercent:desktop?0:38,rotation:540,ease:"none"},0)
+    .to("#sleeve",{rotation:-6,x:desktop?-30:0,ease:"none"},0)
+    .to(".sunburst",{rotation:45,ease:"none"},0)
+    .to(".hero-copy",{yPercent:desktop?-12:0,ease:"none"},0)
+    .to(".scroll-cue",{autoAlpha:0,duration:.2},0);
+  gsap.utils.toArray(".row").forEach(row=>{
+    gsap.timeline({scrollTrigger:{trigger:row,start:"top 80%",end:"top 45%",scrub:.6}})
+      .to(row.querySelector(".t"),{backgroundSize:"100% 4px",ease:"none"})
+      .from(row.querySelector(".new"),{x:40,autoAlpha:0,ease:"power2.out"},"<0.3");
+  });
+  const rail=document.getElementById("rail"), dist=()=>Math.max(0,rail.scrollWidth-window.innerWidth);
+  const railTween=gsap.to(rail,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#how",start:"top top",end:()=>"+="+dist(),pin:"#tracksPin",scrub:1,invalidateOnRefresh:true,onUpdate:s=>gsap.set("#trackProg",{scaleX:s.progress})}});
+  gsap.utils.toArray(".track").forEach(t=>{
+    gsap.to(t.querySelector(".bar i"),{scaleX:1,ease:"none",scrollTrigger:{trigger:t,containerAnimation:railTween,start:"left 85%",end:"right 50%",scrub:true}});
+    gsap.from(t,{rotation:4,y:40,scrollTrigger:{trigger:t,containerAnimation:railTween,start:"left right",end:"left 70%",scrub:true}});
+  });
+  gsap.from(".filters",{y:30,autoAlpha:0,scrollTrigger:{trigger:".filters",start:"top 85%"}});
+  gsap.to("#miniRecord",{rotation:360,ease:"none",scrollTrigger:{trigger:"#sides",start:"top bottom",end:"bottom top",scrub:true}});
+  gsap.from(".features dl > div",{x:-40,autoAlpha:0,stagger:.12,scrollTrigger:{trigger:".features",start:"top 75%"}});
+  gsap.from(".checklist",{rotation:3,y:50,autoAlpha:0,duration:.8,scrollTrigger:{trigger:".checklist",start:"top 80%"}});
+  gsap.from(".setlist-paper",{y:80,rotation:-6,scrollTrigger:{trigger:".setlist-paper",start:"top 90%",end:"top 40%",scrub:1}});
+  gsap.from(".set",{x:-30,autoAlpha:0,stagger:.12,scrollTrigger:{trigger:".setlist-paper",start:"top 65%"}});
+  gsap.from(".cta h2",{scale:.7,autoAlpha:0,duration:1,ease:"elastic.out(1,.6)",scrollTrigger:{trigger:".cta",start:"top 70%"}});
+});
+</script>
+</body></html>
