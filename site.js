@@ -4,6 +4,18 @@ window.GE = (() => {
   const fmt = v => "LKR " + (+v||0).toLocaleString("en-US");
   const t = k => k;
 
+  /* the three sides of a gig, and their categories [stored value, plural label, singular label] */
+  const SIDES = {
+    artist:{label:"Artists", one:"artist", cats:[["Band","Bands","Band"],["DJ","DJs","DJ"],["Vocalist","Singers","Singer"],["Instrumental","Instrumentalists","Instrumentalist"],["Dance","Dancers","Dancers"],["Cultural","Cultural","Cultural performers"],["Presenter","Hosts / MCs","Host / MC"]]},
+    crew:{label:"Crew", one:"crew", cats:[["Sound & lights","Sound & lights","Sound & lights"],["Photo & video","Photo & video","Photo & video"]]},
+    venue:{label:"Venues", one:"venue", cats:[["Hotel","Hotels","Hotel"],["Club & bar","Clubs & bars","Club & bar"],["Hall","Halls","Hall"],["Outdoor","Outdoor","Outdoor venue"]]}
+  };
+  const sideOf = c => Object.keys(SIDES).find(k => SIDES[k].cats.some(x => x[0] === c)) || "artist";
+  const catRow = c => SIDES[sideOf(c)].cats.find(x => x[0] === c) || [c, c, c];
+  const catLabel = (c, plural) => catRow(c)[plural ? 1 : 2];
+  const isLister = r => r === "artist" || r === "crew" || r === "venue";
+  const bookWord = a => (a.side || sideOf(a.c)) === "venue" ? "Enquire" : (a.side || sideOf(a.c)) === "crew" ? "Request" : "Book";
+
   /* sample data, shared across pages */
   const artists = window.GE_SAMPLES || [];
 
@@ -37,9 +49,18 @@ window.GE = (() => {
       <div class="shape" style="width:34%;aspect-ratio:1;right:6%;top:6%;background:repeating-radial-gradient(circle,#000 0 2px,#222 2px 4px);border:3px solid #000"></div>
       <div class="hero-deco" aria-hidden="true" style="--acc:${a.bg==="#E0362C"?"#FECD04":"#E0362C"}"><div class="hd-dots"></div></div><div class="hero-ph"><img src="${esc(ph)}" alt="" decoding="async"></div>`
       : `<img class="ph" src="${esc(ph)}" alt="" loading="lazy" decoding="async">`;
+    if(!big){
+      /* card artwork: a record with its label and a tonearm, over a soft colour wash */
+      const lab = a.s && a.s !== a.bg && !["#000","#1A1A1A"].includes(a.s) ? a.s : (a.bg === "#FECD04" ? "#E0362C" : "#FECD04");
+      const halo = a.s && a.s !== a.bg ? a.s : (a.bg === "#000" ? "#FECD04" : "#000");
+      return `<div class="halo" style="background:${esc(halo)}"></div>
+      <div class="rec" style="--lab:${esc(lab)}"></div>
+      <svg class="arm" viewBox="0 0 60 120" aria-hidden="true"><circle cx="46" cy="12" r="9" fill="#E9E8E4" stroke="#000" stroke-width="3"/><path d="M46 12 L40 82 L22 104" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="98" width="18" height="12" rx="3" fill="#000" transform="rotate(-40 21 104)"/></svg>
+      <div class="halftone"></div><b style="color:${dark?"#E9E8E4":"#000"};--hs:${esc(a.bg)}">${esc(a.n)}</b>`;
+    }
     return `<div class="shape" style="width:70%;aspect-ratio:1;right:-18%;top:-22%;background:${esc(a.s)}"></div>
       <div class="shape" style="width:34%;aspect-ratio:1;right:6%;top:6%;background:repeating-radial-gradient(circle,#000 0 2px,#222 2px 4px);border:3px solid #000"></div>
-      <div class="halftone"></div>${big?"":`<b style="color:${dark?"#E9E8E4":"#000"}">${esc(a.n)}</b>`}`;
+      <div class="halftone"></div>`;
   }
   const stars = a => a.rv ? `<span class="stars"><i aria-hidden="true">${"★".repeat(Math.round(a.r))}</i> ${a.r.toFixed(1)}<span class="sr"> out of 5 from ${a.rv} reviews</span></span>` : `<span class="stars new">${t("New on GigEka")}</span>`;
   const badge = a => a.verified ? `<span class="vbadge" title="${t("Verified by GigEka")}">✓ <span>${t("Verified")}</span></span>` : (a.sample ? `<span class="sbadge">${t("Sample")}</span>` : "");
@@ -51,10 +72,115 @@ window.GE = (() => {
       <div class="body">
         ${isAudio(a.clip)?`<button class="play" data-play="${esc(a.clip)}" aria-label="${t("Play a sample from")} ${esc(a.n)}"><span aria-hidden="true">▶</span></button>`:""}
         ${a.photo?`<h3 class="p-name"><a href="artist.html#${encodeURIComponent(a.id)}">${esc(a.n)}</a></h3>`:""}
-        <div class="meta"><span>${esc(t(a.c))}</span><span>${esc(a.l)}</span>${a.g.slice(0,3).map(g=>`<span>${esc(g)}</span>`).join("")}</div>
-        <div class="row2">${stars(a)}<span class="price">${t("from")} ${fmt(a.p)}</span></div>
-        <div class="acts"><a class="btn ghost sm" href="artist.html#${encodeURIComponent(a.id)}">${t("View profile")}</a><button class="btn sm" data-book="${esc(a.id)}">${t("Book")}</button></div>
+        <div class="meta"><span>${esc(catLabel(a.c))}</span><span>${esc(a.l)}</span></div>
+        <div class="row2">${stars(a)}<span class="price"><small>${t("from")}</small>${fmt(a.p)}</span></div>
+        <div class="acts"><a class="btn ghost sm" href="artist.html#${encodeURIComponent(a.id)}">${t("View profile")}</a><button class="btn sm" data-book="${esc(a.id)}">${t(bookWord(a))}</button></div>
       </div></article>`;
+  }
+
+  /* line icons in the GigEka style (bold, rounded strokes) */
+  const ICONS = {
+    "venue":'<path d="M3 21h18M5 21V10.5M19 21V10.5M9.5 21v-6h5v6M2 10.5 12 4l10 6.5"/>',
+    "band":'<path d="M14 10 20.5 3.5M18.5 1.5l4 4"/><path d="M12.6 8.4c-1.6-1.5-4.2-1.4-5.7.3-.8.9-.8 2-1.6 2.6-1 .8-2.7.6-3.1 2.3-.6 2.2 1.6 5.2 4.2 6.4 2 .9 3.7.3 4.3-.9.6-1.2.1-2.5 1-3.4.8-.8 2.1-.6 2.8-1.7 1-1.5.6-4.1-1.9-5.6z"/><circle cx="8.6" cy="14.6" r="1.6"/>',
+    "dj":'<path d="M3.5 17v-4.5a8.5 8.5 0 0 1 17 0V17"/><rect x="2.5" y="13.5" width="5" height="7.5" rx="2"/><rect x="16.5" y="13.5" width="5" height="7.5" rx="2"/>',
+    "singer":'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/>',
+    "instrumental":'<path d="M9 18V5.5l11-2.5v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    "dance":'<circle cx="13.5" cy="4" r="2"/><path d="M7.5 9.5 12 7.5l3 2.5 3.5.8M12 7.5l-1 6.5 3.8 2.8.8 4.7M11 14l-3.6 3-3.4-.4"/>',
+    "cultural":'<ellipse cx="12" cy="6.5" rx="8" ry="3"/><path d="M4 6.5v10c0 1.7 3.6 3 8 3s8-1.3 8-3v-10M5 10.5l14 5.5M19 10.5 5 16"/>',
+    "mc":'<circle cx="15.5" cy="8.5" r="5"/><path d="M12 12 3.5 20.5M11.8 9.2l3 3M9 15l1.8 1.8"/>',
+    "sound":'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.6"/><circle cx="12" cy="7" r="1.6"/>',
+    "photo":'<path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13.2" r="3.8"/>',
+    "cal":'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+    "pin":'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "people":'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.4 3.6 5.2"/>',
+    "edit":'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+    "plus":'<path d="M12 5v14M5 12h14"/>',
+    "clock":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+  };
+  const icon = (k, size=24) => `<svg class="gi" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.plus}</svg>`;
+  /* ---------- event builder: slot types and the plan-an-event dialog ---------- */
+  const SLOTS = {
+    venue:{find:"Find a venue", label:"Venue", ico:"🏛️", side:"venue", cat:""},
+    band:{find:"Find a band", label:"Band", ico:"🎸", side:"artist", cat:"Band"},
+    dj:{find:"Find a DJ", label:"DJ", ico:"🎧", side:"artist", cat:"DJ"},
+    singer:{find:"Find a singer", label:"Singer", ico:"🎤", side:"artist", cat:"Vocalist"},
+    instrumental:{find:"Find a musician", label:"Instrumentalist", ico:"🎻", side:"artist", cat:"Instrumental"},
+    dance:{find:"Find dancers", label:"Dancers", ico:"💃", side:"artist", cat:"Dance"},
+    cultural:{find:"Find performers", label:"Cultural performers", ico:"🥁", side:"artist", cat:"Cultural"},
+    mc:{find:"Find a host", label:"Host / MC", ico:"🎙️", side:"artist", cat:"Presenter"},
+    sound:{find:"Find a crew", label:"Sound & lights", ico:"🔊", side:"crew", cat:"Sound & lights"},
+    photo:{find:"Find a photographer", label:"Photo & video", ico:"📸", side:"crew", cat:"Photo & video"}
+  };
+  const SLOT_DEFAULTS = {
+    Wedding:["venue","band","singer","dj","mc","sound","photo"], Party:["venue","dj","singer","sound","photo"], Corporate:["venue","band","mc","sound","photo"],
+    Concert:["venue","band","singer","sound","photo"], Festival:["venue","band","band","singer","dj","dance","mc","sound","photo"], Cultural:["venue","cultural","dance","mc","sound","photo"]
+  };
+  const newSlot = k => ({ id: Math.random().toString(36).slice(2,9), k, label: SLOTS[k].label });
+  /* which booking currently fills a slot: confirmed beats pending beats declined */
+  function slotBooking(ev, slot, bookings){
+    const mine = (bookings||[]).filter(b => b.event_id === ev.id && b.slot_id === slot.id);
+    const rank = b => ({accepted:3, completed:3, requested:2}[b.status] || 1);
+    return mine.sort((x,y) => rank(y)-rank(x) || (y.created_at||"").localeCompare(x.created_at||""))[0] || null;
+  }
+  const slotState = b => !b ? "open" : (b.status === "accepted" || b.status === "completed") ? "ok" : b.status === "requested" ? "wait" : "no";
+  function eventProgress(ev, bookings){
+    const slots = ev.slots || []; const ok = slots.filter(sl => slotState(slotBooking(ev, sl, bookings)) === "ok").length;
+    return { ok, total: slots.length, pct: slots.length ? Math.round(ok / slots.length * 100) : 0 };
+  }
+  function findUrl(ev, slot){
+    const S = SLOTS[slot.k] || SLOTS.band, u = new URLSearchParams();
+    if(S.cat) u.set("cat", S.cat); else u.set("tab", S.side);
+    u.set("day", ev.day); if(ev.city) u.set("city", ev.city); u.set("plan", ev.id); u.set("slot", slot.id);
+    return "discover.html?" + u.toString();
+  }
+  function eventDialog(ev){
+    let dlg = document.getElementById("evDlg");
+    if(!dlg){
+      document.body.insertAdjacentHTML("beforeend", `<dialog id="evDlg" aria-labelledby="evDlgT"><div class="dlg">
+        <h3 id="evDlgT"></h3>
+        <form id="evForm" novalidate>
+          <label class="field">${t("Event name")}<input name="name" required maxlength="120" placeholder="${t("e.g. Kasun & Dilini's wedding")}"></label>
+          <div class="two">
+            <label class="field">${t("Type of event")}<select name="type"><option>Wedding</option><option>Party</option><option>Corporate</option><option>Concert</option><option>Festival</option><option>Cultural</option></select></label>
+            <label class="field">${t("Date")}<input type="date" name="day" required></label>
+          </div>
+          <div class="two">
+            <label class="field">${t("City")}<input name="city" maxlength="60" placeholder="Colombo"></label>
+            <label class="field">${t("Guests")}<input name="guests" type="number" min="0" step="10" inputmode="numeric" placeholder="e.g. 250"></label>
+          </div>
+          <label class="field">${t("Venue (if you already have one)")}<input name="venue" maxlength="120" placeholder="${t("Leave empty to find one on GigEka")}"></label>
+          <p class="hint" id="evSlotsHint"></p>
+          <p class="out" id="evOut" aria-live="polite"></p>
+          <div class="actions"><button type="button" class="btn ghost" data-close>${t("Cancel")}</button><button type="submit" class="btn" id="evSave"></button></div>
+        </form></div></dialog>`);
+      dlg = document.getElementById("evDlg");
+      dlg.addEventListener("click", e => { if(e.target.closest("[data-close]")) dlg.close(); });
+      const f = dlg.querySelector("form");
+      const hint = () => { if(dlg.dataset.edit) return; const ks = SLOT_DEFAULTS[f.type.value] || SLOT_DEFAULTS.Wedding;
+        dlg.querySelector("#evSlotsHint").textContent = `${t("We'll set up slots for")} ${ks.filter(k => !(k==="venue" && f.venue.value.trim())).map(k=>SLOTS[k].label).join(", ")}. ${t("You can add or remove slots later.")}`; };
+      f.addEventListener("input", hint); f.addEventListener("change", hint); dlg._hint = hint;
+    }
+    const f = dlg.querySelector("form"), out = dlg.querySelector("#evOut");
+    f.reset(); out.textContent = ""; dlg.dataset.edit = ev ? "1" : "";
+    dlg.querySelector("#evDlgT").textContent = t(ev ? "Edit event" : "Plan an event");
+    dlg.querySelector("#evSave").textContent = t(ev ? "Save changes" : "Create event");
+    f.day.min = GEDB.today();
+    if(ev){ ["name","type","day","city","guests","venue"].forEach(k => f[k].value = ev[k] || ""); dlg.querySelector("#evSlotsHint").textContent = ""; }
+    else { const u = GEDB.user(); if(u && u.city) f.city.value = u.city; dlg._hint(); }
+    return new Promise(resolve => {
+      f.onsubmit = async e => {
+        e.preventDefault(); out.textContent = "";
+        if(!f.name.value.trim()){ f.name.focus(); out.textContent = t("Give your event a name."); return; }
+        if(!f.day.value){ f.day.focus(); out.textContent = t("Pick the event date."); return; }
+        const data = Object.fromEntries(new FormData(f));
+        if(ev) Object.assign(data, { id: ev.id, slots: ev.slots });
+        else data.slots = (SLOT_DEFAULTS[data.type] || SLOT_DEFAULTS.Wedding).filter(k => !(k === "venue" && data.venue.trim())).map(newSlot);
+        try { const saved = await GEDB.saveEvent(data); dlg.close(); resolve(saved); }
+        catch(x){ out.textContent = x.friendly ? x.message : t("Couldn't save. Try again."); console.error(x); }
+      };
+      dlg.onclose = () => resolve(null);
+      try { dlg.showModal(); } catch(_) { dlg.setAttribute("open",""); }
+    });
   }
 
   /* one shared audio player for sample clips */
@@ -95,14 +221,15 @@ window.GE = (() => {
           <label class="field">${t("City")}<input name="city" required maxlength="60" placeholder="Colombo"></label>
           <label class="field">${t("Venue")}<input name="venue" maxlength="120" placeholder="${t("Venue name")}"></label>
         </div>
-        <label class="field">${t("Message to the artist")}<textarea name="note" rows="3" maxlength="1500" placeholder="${t("Genre, sound system, set times")}"></textarea></label>
+        <label class="field" id="dlgNoteLbl"><span>${t("Message")}</span><textarea name="note" rows="3" maxlength="1500" placeholder="${t("Genre, sound system, set times")}"></textarea></label>
+        <p class="notice soft" id="dlgEvent" hidden style="font-size:.9rem"></p>
         <p class="out" id="dlgOut" aria-live="polite"></p>
         <div class="actions"><button type="button" class="btn ghost" data-close>${t("Cancel")}</button><button type="submit" class="btn">${t("Send request")}</button></div>
       </form>
       <div id="dlgDone" hidden>
-        <div class="status-track"><span class="done">${t("Requested")}</span><span class="wait">${t("Artist reviewing")}</span><span>${t("Confirmed")}</span><span>${t("Completed")}</span></div>
+        <div class="status-track"><span class="done">${t("Requested")}</span><span class="wait">${t("Reviewing")}</span><span>${t("Confirmed")}</span><span>${t("Completed")}</span></div>
         <p style="margin-top:16px" id="dlgDoneText"></p>
-        <div class="actions" style="margin-top:16px"><a class="btn ghost" href="dashboard-organizer.html">${t("Go to dashboard")}</a><button class="btn" data-close>${t("Done")}</button></div>
+        <div class="actions" style="margin-top:16px"><a class="btn ghost" id="dlgBack" href="dashboard-organizer.html">${t("Go to dashboard")}</a><button class="btn" data-close>${t("Done")}</button></div>
       </div></div></dialog>`);
     dlg = document.getElementById("bookDlg");
     const form = dlg.querySelector("form"), done = dlg.querySelector("#dlgDone"), out = dlg.querySelector("#dlgOut");
@@ -111,14 +238,14 @@ window.GE = (() => {
       e.preventDefault(); out.textContent = "";
       const bad = [...form.querySelectorAll("[required]")].find(i => !i.value.trim());
       if(bad){ bad.focus(); bad.setAttribute("aria-invalid","true"); out.textContent = t("Fill in the highlighted field."); return; }
-      const f = Object.fromEntries(new FormData(form)); f.package = form.dataset.pkg || "";
+      const f = Object.fromEntries(new FormData(form)); f.package = form.dataset.pkg || ""; f.event_id = form.dataset.event || ""; f.slot_id = form.dataset.slot || ""; if(form.querySelector("[name=duration]").closest(".field").hidden) f.duration = "";
       const btn = form.querySelector("[type=submit]"); btn.disabled = true;
       try {
         await GEDB.requestBooking(bookA, f);
         form.hidden = true; done.hidden = false;
         dlg.querySelector("#dlgDoneText").textContent = GEDB.live
-          ? t("Request sent. The artist gets it in their dashboard, and you can follow its status from yours.")
-          : t("Request saved in this browser (demo mode). Once GigEka is live, the artist gets it in their dashboard.");
+          ? `${t("Request sent.")} ${bookA.n} ${t("gets it in their dashboard, and you can follow its status from yours.")}`
+          : `${t("Request saved in this browser (demo mode). Once GigEka is live,")} ${bookA.n} ${t("gets it in their dashboard.")}`;
         if(window.gsap && !reduce) gsap.from("#dlgDone .status-track span",{scale:.6,autoAlpha:0,stagger:.08,ease:"back.out(2)"});
         document.dispatchEvent(new CustomEvent("ge:booked"));
       } catch(x){ out.textContent = x.friendly ? x.message : t("Something went wrong. Try again in a moment."); console.error(x); }
@@ -135,11 +262,25 @@ window.GE = (() => {
     form.reset(); form.dataset.pkg = opts.pkg || ""; dlg.querySelector("#dlgDone").hidden = true; dlg.querySelector("#dlgOut").textContent = "";
     const day = form.querySelector("[name=day]"); day.min = GEDB.today(); if(opts.day) day.value = opts.day;
     if(u && u.city) form.querySelector("[name=city]").value = u.city;
+    const side = a ? (a.side || sideOf(a.c)) : "artist";
+    dlg.querySelector("#dlgTitle").textContent = t(side === "venue" ? "Send an enquiry" : "Request a booking");
+    dlg.querySelector("#dlgNoteLbl span").textContent = a ? `${t("Message to")} ${a.n}` : t("Message");
+    form.querySelector("[name=note]").placeholder = t(side === "venue" ? "Guest count, timings, catering or setup questions" : side === "crew" ? "Guest count, stage size, power, setup times" : "Genre, sound system, set times");
+    form.querySelector("[name=duration]").closest(".field").hidden = side !== "artist";
+    /* booking for a slot in one of the organiser's events: fill in what we already know */
+    const ev = opts.event || null, evNote = dlg.querySelector("#dlgEvent"), back = dlg.querySelector("#dlgBack");
+    form.dataset.event = ev ? ev.id : ""; form.dataset.slot = ev && opts.slot ? opts.slot.id : "";
+    evNote.hidden = !ev; back.href = ev ? `event-plan.html#${encodeURIComponent(ev.id)}` : "dashboard-organizer.html"; back.textContent = t(ev ? "Back to your event" : "Go to dashboard");
+    if(ev){
+      form.querySelector("[name=event_name]").value = ev.name; day.value = ev.day;
+      if(ev.city) form.querySelector("[name=city]").value = ev.city; if(ev.venue) form.querySelector("[name=venue]").value = ev.venue;
+      evNote.textContent = `${t("This request fills the")} ${opts.slot ? opts.slot.label : ""} ${t("slot in")} ${ev.name}.`;
+    }
     let msg = "";
-    if(!a) msg = t("That artist couldn't be found.");
+    if(!a) msg = t("That listing couldn't be found.");
     else if(a.sample && GEDB.live) msg = t("This is a sample profile, so it can't take bookings yet.") + ` <a href="discover.html">${t("Browse artists")}</a>`;
     else if(!u) msg = t("Log in or create a free organizer account to send booking requests.") + `<div class="actions" style="margin-top:14px"><a class="btn ghost" href="login.html?next=${encodeURIComponent(location.pathname.split("/").pop()+location.hash)}">${t("Log in")}</a><a class="btn" href="login.html?next=${encodeURIComponent(location.pathname.split("/").pop()+location.hash)}#register">${t("Join free")}</a></div>`;
-    else if(u.role === "artist") msg = t("You're logged in as an artist. Booking requests are sent from organizer or venue accounts.");
+    else if(isLister(u.role)) msg = t("You're logged in with an artist, crew or venue account. Booking requests are sent from organizer accounts.");
     gate.hidden = !msg; gate.innerHTML = msg; form.hidden = !!msg;
     try { dlg.showModal(); } catch(_) { dlg.setAttribute("open",""); }
   }
@@ -157,7 +298,7 @@ window.GE = (() => {
       document.dispatchEvent(new CustomEvent("ge:saved"));
     }
     const b = e.target.closest("[data-book]");
-    if(b){ openBooking(b.dataset.book); }
+    if(b){ openBooking(b.dataset.book, window.GE_BOOK_CTX ? window.GE_BOOK_CTX() : {}); }
   });
 
   document.querySelectorAll("[data-year]").forEach(e=>e.textContent=new Date().getFullYear());
@@ -259,7 +400,7 @@ window.GE = (() => {
   }
 
   /* accounts (Supabase when configured, otherwise demo accounts in this browser) */
-  const dashFor = r => r==="artist" ? "dashboard-artist.html" : "dashboard-organizer.html";
+  const dashFor = r => isLister(r) ? "dashboard-artist.html" : "dashboard-organizer.html";
   const getSession = () => (window.GEDB ? GEDB.user() : null);
   async function logout(){ await GEDB.signOut(); location.href = "index.html"; }
   function navForUser(u){
@@ -278,7 +419,7 @@ window.GE = (() => {
   async function requireUser(role){
     await GEDB.ready; const u = GEDB.user();
     if(!u){ location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop())); return new Promise(()=>{}); }
-    if(role && (role === "artist") !== (u.role === "artist")){ location.replace(dashFor(u.role)); return new Promise(()=>{}); }
+    if(role && (role === "artist") !== isLister(u.role)){ location.replace(dashFor(u.role)); return new Promise(()=>{}); }
     return u;
   }
 
@@ -410,5 +551,5 @@ window.GE = (() => {
     document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start, {once:true}) : setTimeout(start, 0);
   })();
 
-  return {onReady, splashShown:()=>splashShown, getSession, requireUser, logout, esc, safeUrl, isAudio, stars, badge, dashFor, initials, greet, reduce, fmt, t, artists, byId, events, dparts, saved, poster, art, toast, openBooking, motion};
+  return {icon, SIDES, sideOf, catLabel, isLister, bookWord, SLOTS, SLOT_DEFAULTS, newSlot, slotBooking, slotState, eventProgress, findUrl, eventDialog, onReady, splashShown:()=>splashShown, getSession, requireUser, logout, esc, safeUrl, isAudio, stars, badge, dashFor, initials, greet, reduce, fmt, t, artists, byId, events, dparts, saved, poster, art, toast, openBooking, motion};
 })();
