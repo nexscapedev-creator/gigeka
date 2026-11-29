@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist dashboard – GigEka</title>
+<meta name="description" content="Manage your GigEka booking requests, gigs and profile.">
+<link rel="canonical" href="https://gigeka-lk.vercel.app/dashboard-artist.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GigEka">
+<meta property="og:title" content="Artist dashboard – GigEka"><meta property="og:description" content="Manage your GigEka booking requests, gigs and profile.">
+<meta property="og:url" content="https://gigeka-lk.vercel.app/dashboard-artist.html"><meta property="og:image" content="https://gigeka-lk.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FECD04">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="assets/fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.reqs{display:grid;gap:18px;padding:18px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week button{border:2px solid var(--line);border-radius:10px;padding:10px 0;background:var(--gig);font-weight:800;cursor:pointer;display:grid;gap:2px}
+.week button small{font-weight:600;font-size:.72rem}
+.week button[aria-pressed="false"]{background:repeating-linear-gradient(45deg,var(--paper) 0 5px,var(--paper-2) 5px 10px);color:var(--mute)}
+.todo{list-style:none;display:grid;gap:8px}
+.todo li{display:flex;gap:10px;align-items:center}
+.todo li::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;background:var(--paper)}
+.todo li.done::before{background:var(--gig);box-shadow:inset 0 0 0 4px var(--gig), inset 0 0 0 6px var(--shade)}
+.todo li.done{color:var(--mute);text-decoration:line-through}
+</style>
+<script>try{var t=localStorage.getItem("ge-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("ge-loaded"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body class="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" role="status" aria-label="Loading GigEka">
+  <div class="vx-bg" id="vxBg">
+    <div class="vx-band b1" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+    <div class="vx-band b2" aria-hidden="true"><div class="vx-band-track"><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span><span>GIGEKA</span><span>DROP THE NEEDLE</span></div></div>
+  </div>
+  <div class="vx-stage" id="vxStage">
+    <div class="vx-eq" id="vxEq" aria-hidden="true"></div>
+    <svg class="vx-ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="vx-ring-track" cx="50" cy="50" r="48" pathLength="100"/>
+      <circle class="vx-ring-prog" id="vxRing" cx="50" cy="50" r="48" pathLength="100"/>
+    </svg>
+    <div class="vx-record gk-disc" id="vxRecord" aria-hidden="true"><div class="gk-spin"><div class="gk-label"><svg class="gk-rim" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gkArcS" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text textLength="252" lengthAdjust="spacing"><textPath href="#gkArcS">GIGEKA ✦ DROP THE NEEDLE ✦ SIDE A ✦ 33⅓ RPM ✦</textPath></text></svg><img src="logo.webp" alt=""><i class="gk-hole"></i></div></div></div>
+    <div class="vx-arm" id="vxArm" aria-hidden="true"><i class="vx-pivot"></i><i class="vx-rod"></i><i class="vx-head"></i></div>
+  </div>
+  <div class="vx-status" aria-live="polite"><span class="vx-pct" id="vxPct">0%</span><span class="vx-msg dots" id="vxMsg">Getting the music ready</span></div>
+  <button class="ld-skip" id="ldSkip" type="button">Skip intro</button>
+</div><header class="nav" id="nav">
+  <a class="logo" href="index.html" aria-label="GigEka home"><img src="logo.webp" alt="GigEka" width="62" height="42"></a>
+  <ul id="navlinks"><li><a href="discover.html">Discover artists</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="events.html">Events</a></li><li><a href="for-artists.html">For artists</a></li><li><a href="for-organizers.html">For organizers</a></li><li><a href="copyright.html">Copyright</a></li><li class="m-only"><a href="contact.html">About &amp; contact</a></li><li class="m-only"><a href="login.html">Log in</a></li></ul>
+  <div class="acts"><a class="btn ghost login" href="login.html">Log in</a><a class="btn" href="login.html#register">Join GigEka</a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button></div>
+</header>
+<div id="main" tabindex="-1"></div><main class="page">
+<div class="app">
+  <nav class="side" aria-label="Dashboard">
+    <div class="who"><span class="avatar" id="av">…</span><div><b id="whoName">&nbsp;</b><small id="whoRole">Artist</small></div></div>
+    <a href="#overview" aria-current="page">Overview</a>
+    <a href="#requests">Requests <em id="reqBadge" hidden>0</em></a>
+    <a href="#upcoming">Upcoming gigs</a>
+    <a href="onboarding.html">Edit profile</a>
+    <a href="onboarding.html#availSet">Availability</a>
+    <a href="#" id="pubLink" hidden>View public profile</a>
+    <p class="switch"><a href="#" data-logout>Log out</a></p>
+  </nav>
+  <div class="main" id="overview">
+    <div class="main-head">
+      <div><p class="muted" style="font-weight:600" id="greet">&nbsp;</p><h1>Your stage, sorted</h1></div>
+      <div class="actions"><a class="btn ghost" href="onboarding.html">Edit profile</a></div>
+    </div>
+    <div id="setup"></div>
+    <div class="kpis">
+      <div class="kpi"><span>New requests</span><b id="kReq">0</b></div>
+      <div class="kpi"><span>Upcoming gigs</span><b id="kUp">0</b></div>
+      <div class="kpi"><span>Rating</span><b id="kRate">–</b></div>
+      <div class="kpi"><span>Reviews</span><b id="kRv">0</b></div>
+    </div>
+    <div class="panels">
+      <section class="panel" id="requests">
+        <header><h2>Booking requests</h2><span class="muted" style="font-weight:600">Reply within 48 hours to keep organizers happy</span></header>
+        <div class="reqs" id="reqs"></div>
+      </section>
+      <div style="display:grid;gap:24px;align-content:start">
+        <section class="panel" id="upcoming"><header><h2>Upcoming gigs</h2></header><ul class="list" id="upList"></ul></section>
+        <section class="panel"><header><h2>Profile strength</h2></header>
+          <div class="pad"><div class="meter"><i style="width:0%" id="pm"></i></div><p style="margin:8px 0 14px;font-weight:600" id="pmText"></p>
+            <ul class="todo" id="todo"></ul>
+            <a class="btn sm" style="margin-top:14px" href="onboarding.html">Improve your profile</a></div></section>
+      </div>
+    </div>
+    <section class="panel" style="margin-top:24px"><details class="hist"><summary>Past and closed bookings</summary><ul class="list" id="histList"></ul></details></section>
+  </div>
+</div>
+</main>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="config.js"></script>
+<script>if(window.GE_CONFIG&&GE_CONFIG.supabaseUrl&&GE_CONFIG.supabaseKey)document.write('<script src="assets/js/supabase.js"><\/script>')</script>
+<script src="samples.js"></script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+(async () => {
+const me = await GE.requireUser("artist");
+const $ = id => document.getElementById(id), E = GE.esc, T = GE.t;
+$("av").textContent = GE.initials(me.name); $("whoName").textContent = me.name; $("whoRole").textContent = "Artist" + (me.city ? ", " + me.city : "");
+$("greet").textContent = `${GE.greet()}, ${me.name.split(" ")[0]}`;
+let artist = await GEDB.myArtist(), list = [];
+const L = {requested:"New",accepted:"Confirmed",declined:"Declined",cancelled:"Cancelled",completed:"Completed"};
+function setup(){
+  const box = $("setup");
+  if(!artist) box.innerHTML = `<div class="notice" style="margin-bottom:24px">Set up your profile so organizers can find and book you. It takes about five minutes. <a class="btn sm dark" style="margin-left:10px" href="onboarding.html">Create profile</a></div>`;
+  else if(!artist.published) box.innerHTML = `<div class="notice soft" style="margin-bottom:24px">Your profile is private. Switch it to public when you're ready to get requests. <a href="onboarding.html">Edit profile</a></div>`;
+  else box.innerHTML = "";
+  if(artist && artist.published){ const l = $("pubLink"); l.hidden = false; l.href = "artist.html#" + encodeURIComponent(artist.id); }
+  const items = [["Act name and bio", artist && artist.bio.length>=30],["Genres and events", artist && artist.g.length && artist.ev.length],["Starting price", artist && artist.p>0],
+    ["Photo", artist && artist.photo],["Audio or video sample", artist && artist.clip],["Public profile", artist && artist.published]];
+  const done = items.filter(x=>x[1]).length;
+  $("todo").innerHTML = items.map(x=>`<li class="${x[1]?"done":""}">${x[0]}</li>`).join("");
+  $("pmText").textContent = `${done} of ${items.length} done`;
+  gsap.to("#pm",{width:Math.round(done/items.length*100)+"%",duration:GE.reduce?0:.8,ease:"power2.out"});
+  $("kRate").textContent = artist && artist.rv ? artist.r.toFixed(1) + " ★" : "–"; $("kRv").textContent = artist ? artist.rv : 0;
+}
+const when = d => { const p = GE.dparts(d); return `${p.wd.slice(0,3)} ${p.d} ${p.m} ${p.y}`; };
+function draw(){
+  const today = GEDB.today();
+  const reqs = list.filter(b => b.status === "requested" && b.day >= today);
+  const up = list.filter(b => b.status === "accepted");
+  const hist = list.filter(b => !reqs.includes(b) && !up.includes(b));
+  $("kReq").textContent = reqs.length; $("kUp").textContent = up.filter(b=>b.day>=today).length;
+  const badge = $("reqBadge"); badge.hidden = !reqs.length; badge.textContent = reqs.length;
+  $("reqs").innerHTML = reqs.length ? reqs.map(b => `<article class="req" data-b="${b.id}">
+    <div class="top"><div><b style="font-size:1.15rem">${E(b.event_name)}</b><br><span class="muted">from ${E(b.organizer_name)}</span></div><span class="st requested">${T(L.requested)}</span></div>
+    <dl><div><dt>Date</dt><dd>${when(b.day)}</dd></div><div><dt>Where</dt><dd>${E([b.venue,b.city].filter(Boolean).join(", "))}</dd></div><div><dt>Length</dt><dd>${E([b.package,b.duration].filter(Boolean).join(", "))}</dd></div></dl>
+    ${b.note?`<p>"${E(b.note)}"</p>`:""}
+    <div class="actions"><button class="btn sm" data-act="accepted">${T("Accept")}</button><button class="btn ghost sm" data-act="declined">${T("Decline")}</button></div>
+  </article>`).join("") : `<p class="empty-p">${artist&&artist.published ? "No new requests right now. They'll show up here as soon as an organizer books you." : "Requests arrive once your profile is public."}</p>`;
+  $("upList").innerHTML = up.length ? up.map(b => { const p = GE.dparts(b.day), past = b.day < today; return `<li data-b="${b.id}"><span class="date-chip"><small>${p.m}</small><span>${p.d}</span></span>
+    <div style="flex:1"><b>${E(b.event_name)}</b><br><span class="muted">${E(b.organizer_name)} · ${E(b.city)}</span></div>
+    ${past?`<button class="btn sm" data-act="completed">${T("Mark as completed")}</button>`:`<span class="st accepted">${T("Confirmed")}</span>`}</li>`; }).join("") : `<li class="empty-p">No confirmed gigs yet.</li>`;
+  $("histList").innerHTML = hist.length ? hist.slice().reverse().map(b => { const p = GE.dparts(b.day); const st = b.status === "requested" ? "expired" : b.status;
+    return `<li><span class="date-chip"><small>${p.m}</small><span>${p.d}</span></span><div style="flex:1"><b>${E(b.event_name)}</b><br><span class="muted">${E(b.organizer_name)}</span></div><span class="st ${b.status}">${st==="expired"?"Expired":T(L[b.status])}</span></li>`; }).join("") : `<li class="empty-p">Nothing here yet.</li>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const id = b.closest("[data-b]").dataset.b, act = b.dataset.act, bk = list.find(x=>x.id===id);
+  b.disabled = true;
+  try{
+    await GEDB.setBookingStatus(id, act);
+    GE.toast({accepted:`Accepted: ${bk.event_name} is in your upcoming gigs`,declined:`Declined ${bk.event_name}`,completed:`Marked ${bk.event_name} as completed`}[act]);
+    list = await GEDB.myBookings(); draw();
+  }catch(x){ GE.toast(x.friendly?x.message:"Couldn't update that booking. Try again."); b.disabled = false; }
+});
+setup();
+try{ list = await GEDB.myBookings(); }catch(x){ console.error(x); }
+draw();
+GE.motion();
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{
+  gsap.from(".kpi",{y:40,rotation:()=>gsap.utils.random(-4,4),autoAlpha:0,stagger:.08,duration:.6,ease:"back.out(1.6)"});
+  gsap.from(".panel",{y:50,autoAlpha:0,stagger:.12,duration:.7,delay:.2});
+  gsap.from(".side a",{x:-30,autoAlpha:0,stagger:.05,duration:.4});
+});
+})();
+</script>
+</body></html>
